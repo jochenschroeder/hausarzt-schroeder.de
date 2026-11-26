@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragebogen Reiseimpfung</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 450'%3E%3Cg fill='%231F5D90'%3E%3Cpath d='M225 112.5V0A112.5 112.5 0 0 1 337.5 112.5Z'/%3E%3Cpath d='M225 112.5H112.5A112.5 112.5 0 0 0 225 225Z'/%3E%3Cpath d='M225 337.5V225A112.5 112.5 0 0 1 337.5 337.5Z'/%3E%3Cpath d='M225 337.5H112.5A112.5 112.5 0 0 0 225 450Z'/%3E%3C/g%3E%3Cg fill='%2397A5C6'%3E%3Cpath d='M337.5 225V112.5A112.5 112.5 0 0 1 450 225Z'/%3E%3Cpath d='M112.5 225H0A112.5 112.5 0 0 0 112.5 337.5Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  /* ===================== Hausschrift TT Norms Pro =====================
+     Ihre Monotype-Einzelplatzlizenz erlaubt KEIN Hochladen der Schriftdateien als Webfont.
+     Daher: Überschriften sind als Vektorgrafik in TT Norms Pro eingebaut (lizenzrechtlich zulässig);
+     der Fließtext nutzt TT Norms Pro, wo sie installiert ist (z. B. Praxis-PCs), sonst Open Sans.
+     Mit einer Webfont-Lizenz: .woff2-Dateien nach assets/fonts/ legen und diesen Block einkommentieren:
+  @font-face{font-family:"TT Norms Pro";font-weight:400;font-display:swap;src:url("assets/fonts/tt-norms-pro-regular.woff2") format("woff2")}
+  @font-face{font-family:"TT Norms Pro";font-weight:700;font-display:swap;src:url("assets/fonts/tt-norms-pro-bold.woff2") format("woff2")}
+  */
+  /* ===================== Schriften (lokal von hausarzt-schroeder.de, wie auf der Startseite) ===================== */
+  @font-face{font-family:"Open Sans";font-style:normal;font-weight:300;font-display:swap;src:url("assets/fonts/open-sans-v23-latin-300.woff2") format("woff2")}
+  @font-face{font-family:"Open Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/open-sans-v23-latin-regular.woff2") format("woff2")}
+  @font-face{font-family:"Open Sans";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/open-sans-v23-latin-600.woff2") format("woff2")}
+  @font-face{font-family:"Open Sans";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/open-sans-v23-latin-700.woff2") format("woff2")}
+
+  /* ===================== Farben / Design (Praxis Dr. Schröder) ===================== */
+  :root{
+    --bg:#ffffff; --card:#ffffff; --text:#0a1c2b; --muted:#4d6273; --line:#dfe5ea; --grey:#eeeff0;
+    --blue:#1f5d90; --blue-dark:#144e80; --logo-light:#97a5c6;
+    --font:"TT Norms Pro","Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --accent:#20b4c6; --accent-dark:#08a2b5; --accent-soft:rgba(32,180,198,.1);
+    --warn-bg:#fdf0ea; --warn-line:#ea4001; --err:#d53900;
+    --radius:0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:300 17px/1.6 var(--font)}
+  a{color:var(--blue)}
+  strong{font-weight:600}
+  /* Kopfzeile wie auf der Website */
+  .site-head{border-bottom:1px solid var(--grey)}
+  .site-head .in{max-width:1110px;margin:0 auto;padding:18px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .site-head img{height:40px;display:block}
+  .site-head a.back{color:var(--blue);font-weight:600;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+  .site-head a.back:hover{color:var(--accent)}
+  .site-foot{background:var(--blue);color:#fff;font-size:15px;margin-top:48px}
+  .site-foot .in{max-width:1110px;margin:0 auto;padding:24px 16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .site-foot a{color:#fff;text-transform:uppercase;letter-spacing:1px;text-decoration:none}
+  .wrap{max-width:900px;margin:0 auto;padding:32px 16px 0}
+  .hero{background:var(--blue);color:#fff;padding:34px 35px 30px;margin-bottom:28px;position:relative;overflow:hidden;min-height:170px}
+  .hero .txt{position:relative;z-index:1;max-width:calc(100% - 170px)}
+  .hero h1{margin:0 0 14px;line-height:1}
+  .hero h1 svg{display:block;height:38px;width:auto;max-width:100%;fill:currentColor}
+  .hero .kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--logo-light);margin:0 0 10px;font-weight:600}
+  .hero p{margin:0;font-size:1rem}
+  .hero a{color:#fff}
+  .hero .mark{position:absolute;right:28px;top:50%;transform:translateY(-50%);width:140px;height:140px;
+    --mark-d:#ffffff; --mark-l:var(--logo-light)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  legend,h2,.ql,button,.stepinfo{font-family:var(--font)}
+  .sum-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .sum-head svg{width:34px;height:34px;flex:none}
+  .sum-head h2{margin:0}
+  .card{background:var(--card);border:1px solid var(--grey);padding:28px}
+  .progress{display:flex;gap:4px;margin:0 0 8px}
+  .progress span{flex:1;height:5px;background:var(--grey)}
+  .progress span.done{background:var(--accent)}
+  .stepinfo{font-size:.85rem;color:var(--muted);margin-bottom:18px;text-transform:uppercase;letter-spacing:1px}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  legend,h2{font-size:1.5rem;font-weight:600;color:var(--blue);text-transform:uppercase;margin-bottom:14px;padding:0}
+  .intro{color:var(--muted);margin:-4px 0 16px}
+  .q{margin:0 0 20px}
+  .q > .ql,.ql{display:block;font-weight:600;margin-bottom:6px}
+  .req::after{content:" *";color:var(--err)}
+  .hint{font-size:.88rem;color:var(--muted);margin:2px 0 6px}
+  input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;font:inherit;font-weight:400;background:#fff;color:inherit}
+  textarea{min-height:80px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 16px}
+  .opts.inline{display:flex;flex-wrap:wrap;gap:6px 20px}
+  .opts label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;padding:4px 0;font-weight:400}
+  .opts input{margin-top:4px;accent-color:var(--blue);width:18px;height:18px;flex:none}
+  .box{background:var(--accent-soft);padding:16px 20px;margin:0 0 20px;font-size:.95rem}
+  .box.warn{background:var(--warn-bg);border-left:4px solid var(--warn-line)}
+  .dest{border:1px solid var(--grey);padding:16px;margin-bottom:12px;position:relative}
+  .dest h4{margin:0 0 10px;font-size:.95rem;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:1px}
+  .dest .rm{position:absolute;top:10px;right:10px}
+  table.vacc{width:100%;border-collapse:collapse;font-size:.95rem}
+  table.vacc th,table.vacc td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.vacc th{font-size:.85rem;color:var(--muted);font-weight:600}
+  table.vacc td:first-child{font-weight:500}
+  table.vacc small{display:block;color:var(--muted);font-weight:400}
+  table.vacc select,table.vacc input{padding:7px 8px}
+  table.vacc input{max-width:110px}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+  /* Buttons wie „E-Mail / Anrufen“ auf der Startseite */
+  button{font:400 15px/1 "Open Sans",sans-serif;text-transform:uppercase;letter-spacing:1px;border-radius:40px;padding:12px 26px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue)}
+  button:hover{background:var(--accent-soft)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  button.small{padding:8px 16px;font-size:13px}
+  button:disabled{opacity:.5;cursor:default}
+  .err{color:var(--err);font-size:.9rem;margin-top:8px}
+  .sum-sec h3{font-size:1rem;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--accent)}
+  .sum-sec dd{font-weight:400}
+  .sum-sec dl{display:grid;grid-template-columns:minmax(160px,38%) 1fr;gap:4px 16px;margin:0}
+  .sum-sec dt{color:var(--muted)}
+  .sum-sec dd{margin:0;white-space:pre-wrap}
+  .flags li{margin-bottom:4px}
+  .print-only{display:none}
+  @media (max-width:600px){
+    .card{padding:16px}
+    .hero{padding:24px 20px;min-height:0}
+    .hero .txt{max-width:none}
+    .site-head a.back .long{display:none}
+    .hero h1 svg{height:26px}
+    .hero .mark{width:110px;height:110px;right:-28px;top:-18px;transform:none;opacity:.35}
+    .site-head img{height:34px}
+    table.vacc thead{display:none}
+    table.vacc tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+    table.vacc td{display:block;border:0;padding:3px 0}
+    table.vacc input{max-width:none}
+    .sum-sec dl{grid-template-columns:1fr}
+    .sum-sec dd{margin-bottom:8px}
+  }
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .wrap{padding:0;max-width:none}
+    .card{border:0;box-shadow:none;padding:0}
+    .no-print,.progress,.stepinfo,.nav,.site-head a.back,.site-foot,.hero p{display:none!important}
+    .hero{background:none;color:var(--blue);padding:0;margin:8px 0 12px;min-height:0}
+    .hero .mark,.hero .kicker{display:none}
+    .site-head{border:0}
+    .print-only{display:block}
+    .sum-sec h3{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="in">
+    <a href="./" title="Startseite"><img src="assets/images/js_logo.svg" alt="Dr. Schröder – Hausarzt | Internist"></a>
+    <a class="back no-print" href="./#leistungen">← Zurück<span class="long"> zu den Leistungen</span></a>
+  </div>
+</header>
+<div class="wrap">
+  <!-- Bildmarke des Praxislogos (einmal definiert, mehrfach verwendet) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 450 450">
+      <path fill="var(--mark-d,#1F5D90)" d="M225 112.5V0A112.5 112.5 0 0 1 337.5 112.5Z"/>
+      <path fill="var(--mark-l,#97A5C6)" d="M337.5 225V112.5A112.5 112.5 0 0 1 450 225Z"/>
+      <path fill="var(--mark-d,#1F5D90)" d="M225 112.5H112.5A112.5 112.5 0 0 0 225 225Z"/>
+      <path fill="var(--mark-d,#1F5D90)" d="M225 337.5V225A112.5 112.5 0 0 1 337.5 337.5Z"/>
+      <path fill="var(--mark-l,#97A5C6)" d="M112.5 225H0A112.5 112.5 0 0 0 112.5 337.5Z"/>
+      <path fill="var(--mark-d,#1F5D90)" d="M225 337.5H112.5A112.5 112.5 0 0 0 225 450Z"/>
+    </symbol>
+  </svg>
+  <div class="hero">
+    <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+    <div class="txt">
+      <p class="kicker">IGeL · Reisemedizin</p>
+      <h1><span class="sr">Fragebogen Reiseimpfung</span>
+        <!-- Schriftzug in TT Norms Pro Bold als Vektorgrafik -->
+        <svg viewBox="0 0 1220 92" aria-hidden="true"><path id="titlePath" d=""/></svg></h1>
+      <p id="praxisZeile"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="stepinfo" id="stepinfo"></div>
+
+    <form id="form" novalidate>
+
+      <!-- ===================== 1 PERSÖNLICHE ANGABEN ===================== -->
+      <fieldset class="step" data-title="Persönliche Angaben">
+        <legend>1. Persönliche Angaben</legend>
+        <div class="box">
+          Bitte füllen Sie den Fragebogen möglichst <strong>6–8 Wochen vor Reiseantritt</strong> aus – manche Impfungen benötigen mehrere Termine.
+          Halten Sie Ihren <strong>Impfpass</strong> bereit. Für mitreisende Kinder oder Partner bitte jeweils einen eigenen Bogen ausfüllen.
+        </div>
+        <div class="grid">
+          <div class="q" data-q="Name"><label class="ql req" for="name">Vor- und Nachname</label><input type="text" id="name" required autocomplete="name"></div>
+          <div class="q" data-q="Geburtsdatum"><label class="ql req" for="geb">Geburtsdatum</label><input type="date" id="geb" required autocomplete="bday"></div>
+          <div class="q" data-q="Telefon"><label class="ql req" for="tel">Telefon (für Rückfragen)</label><input type="tel" id="tel" required autocomplete="tel"></div>
+          <div class="q" data-q="E-Mail"><label class="ql" for="mail">E-Mail (optional)</label><input type="email" id="mail" autocomplete="email"></div>
+          <div class="q" data-q="Krankenversicherung"><label class="ql" for="kk">Krankenversicherung</label><input type="text" id="kk" placeholder="z. B. AOK, TK, privat …"></div>
+        </div>
+        <div class="q" data-q="Geschlecht">
+          <span class="ql req">Geschlecht</span>
+          <div class="opts inline">
+            <label><input type="radio" name="geschlecht" value="weiblich" required> weiblich</label>
+            <label><input type="radio" name="geschlecht" value="männlich"> männlich</label>
+            <label><input type="radio" name="geschlecht" value="divers"> divers</label>
+          </div>
+        </div>
+        <div class="q" data-q="Patient/in der Praxis">
+          <span class="ql">Sind Sie bereits Patient/in unserer Praxis?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="bekannt" value="ja"> ja</label>
+            <label><input type="radio" name="bekannt" value="nein"> nein</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===================== 2 REISEZIEL & REISEDATEN ===================== -->
+      <fieldset class="step" data-title="Reiseziel & Reisedaten" hidden>
+        <legend>2. Reiseziel und Reisedaten</legend>
+        <div class="grid">
+          <div class="q" data-q="Abreise"><label class="ql req" for="abreise">Abreisedatum</label><input type="date" id="abreise" required></div>
+          <div class="q" data-q="Rückkehr"><label class="ql req" for="rueckkehr">Rückkehrdatum</label><input type="date" id="rueckkehr" required>
+            <p class="hint" id="dauer"></p></div>
+        </div>
+        <div class="box warn" id="kurzfristig" hidden>
+          Ihre Abreise ist in weniger als 14 Tagen. Bitte vereinbaren Sie <strong>umgehend telefonisch</strong> einen Termin – einige Impfungen sind dann evtl. nur noch eingeschränkt möglich.
+        </div>
+
+        <span class="ql req" style="display:block;font-weight:600;margin-bottom:6px">Reiseziele (Länder) in der Reihenfolge Ihrer Route</span>
+        <p class="hint">Bitte auch Transit-/Zwischenstopps über 12 Stunden angeben. Regionen bzw. Orte helfen bei der Risikoeinschätzung (z. B. „Amazonasgebiet“, „Nur Bangkok“, „Safari Serengeti“).</p>
+        <div id="destinations"></div>
+        <button type="button" class="small no-print" id="addDest">+ weiteres Reiseziel</button>
+
+        <div class="q" data-q="Bereiste Großregionen" style="margin-top:20px">
+          <span class="ql req">Welche Großregionen bereisen Sie?</span>
+          <div class="opts" data-min-one>
+            <label><input type="checkbox" name="region" value="Europa"> Europa</label>
+            <label><input type="checkbox" name="region" value="Nordafrika"> Nordafrika</label>
+            <label><input type="checkbox" name="region" value="Afrika südlich der Sahara"> Afrika südlich der Sahara</label>
+            <label><input type="checkbox" name="region" value="Naher/Mittlerer Osten"> Naher / Mittlerer Osten</label>
+            <label><input type="checkbox" name="region" value="Südasien"> Südasien (z. B. Indien, Nepal, Sri Lanka)</label>
+            <label><input type="checkbox" name="region" value="Südostasien"> Südostasien (z. B. Thailand, Vietnam, Indonesien)</label>
+            <label><input type="checkbox" name="region" value="Ostasien"> Ostasien (z. B. China, Japan, Korea)</label>
+            <label><input type="checkbox" name="region" value="Zentralasien"> Zentralasien</label>
+            <label><input type="checkbox" name="region" value="Mittelamerika/Karibik"> Mittelamerika / Karibik</label>
+            <label><input type="checkbox" name="region" value="Südamerika"> Südamerika</label>
+            <label><input type="checkbox" name="region" value="Nordamerika"> Nordamerika</label>
+            <label><input type="checkbox" name="region" value="Australien/Ozeanien"> Australien / Ozeanien</label>
+          </div>
+        </div>
+        <div class="q" data-q="Weitere Reisen in den nächsten 12 Monaten">
+          <label class="ql" for="weitereReisen">Sind in den nächsten 12 Monaten weitere Fernreisen geplant? Wenn ja, wohin?</label>
+          <input type="text" id="weitereReisen" placeholder="optional">
+        </div>
+      </fieldset>
+
+      <!-- ===================== 3 REISEART & AKTIVITÄTEN ===================== -->
+      <fieldset class="step" data-title="Reiseart & Aktivitäten" hidden>
+        <legend>3. Reiseart, Unterkunft und Aktivitäten</legend>
+        <div class="q" data-q="Reiseart">
+          <span class="ql req">Art der Reise (Mehrfachauswahl möglich)</span>
+          <div class="opts" data-min-one>
+            <label><input type="checkbox" name="reiseart" value="Pauschal-/Badeurlaub"> Pauschal- / Badeurlaub</label>
+            <label><input type="checkbox" name="reiseart" value="Rundreise organisiert"> Organisierte Rundreise</label>
+            <label><input type="checkbox" name="reiseart" value="Individual-/Rucksackreise"> Individual- / Rucksackreise</label>
+            <label><input type="checkbox" name="reiseart" value="Kreuzfahrt"> Kreuzfahrt</label>
+            <label><input type="checkbox" name="reiseart" value="Geschäftsreise"> Geschäftsreise</label>
+            <label><input type="checkbox" name="reiseart" value="Besuch von Familie/Freunden"> Besuch von Familie / Freunden im Herkunftsland</label>
+            <label><input type="checkbox" name="reiseart" value="Langzeitaufenthalt/Arbeit/Studium"> Langzeitaufenthalt / Arbeit / Studium</label>
+            <label><input type="checkbox" name="reiseart" value="Freiwilligen-/Hilfseinsatz"> Freiwilligen- / Hilfseinsatz</label>
+            <label><input type="checkbox" name="reiseart" value="Medizinische/pflegerische Tätigkeit"> Medizinische / pflegerische Tätigkeit</label>
+            <label><input type="checkbox" name="reiseart" value="Pilgerreise (Hadsch/Umra)"> Pilgerreise (Hadsch / Umra)</label>
+            <label><input type="checkbox" name="reiseart" value="Abenteuer-/Expeditionsreise"> Abenteuer- / Expeditionsreise</label>
+            <label><input type="checkbox" name="reiseart" value="Sonstige"> Sonstige</label>
+          </div>
+        </div>
+        <div class="q" data-q="Reiseart (sonstige)" data-if="reiseart=Sonstige"><input type="text" placeholder="Bitte beschreiben"></div>
+
+        <div class="q" data-q="Unterkunft">
+          <span class="ql">Unterkunft (Mehrfachauswahl möglich)</span>
+          <div class="opts">
+            <label><input type="checkbox" name="unterkunft" value="Hotel/Resort"> Hotel / Resort</label>
+            <label><input type="checkbox" name="unterkunft" value="Einfache Pension/Hostel"> Einfache Pension / Hostel</label>
+            <label><input type="checkbox" name="unterkunft" value="Bei Einheimischen/Gastfamilie"> Bei Einheimischen / Gastfamilie</label>
+            <label><input type="checkbox" name="unterkunft" value="Zelt/Camping"> Zelt / Camping</label>
+            <label><input type="checkbox" name="unterkunft" value="Schiff"> Schiff</label>
+          </div>
+        </div>
+        <div class="q" data-q="Reisegebiet">
+          <span class="ql">Wo halten Sie sich überwiegend auf?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="gebiet" value="überwiegend Städte"> überwiegend Städte</label>
+            <label><input type="radio" name="gebiet" value="Städte und ländliche Gebiete"> Städte und ländliche Gebiete</label>
+            <label><input type="radio" name="gebiet" value="überwiegend ländlich/abgelegen"> überwiegend ländlich / abgelegen</label>
+          </div>
+        </div>
+        <div class="q" data-q="Geplante Aktivitäten / Expositionen">
+          <span class="ql">Geplante Aktivitäten bzw. mögliche Kontakte (Mehrfachauswahl möglich)</span>
+          <div class="opts">
+            <label><input type="checkbox" name="akt" value="Tierkontakt"> Kontakt mit Tieren (Hunde, Affen, Fledermäuse, Höhlen, Bauernhof)</label>
+            <label><input type="checkbox" name="akt" value="Süßwasserkontakt"> Baden/Waten in Süßwasser (Seen, Flüsse)</label>
+            <label><input type="checkbox" name="akt" value="Tauchen"> Tauchen / Schnorcheln</label>
+            <label><input type="checkbox" name="akt" value="Trekking/Wandern"> Trekking / Wandern</label>
+            <label><input type="checkbox" name="akt" value="Höhenaufenthalt über 2500 m"> Aufenthalt über 2.500 m Höhe</label>
+            <label><input type="checkbox" name="akt" value="Radfahren/Motorradfahren"> Rad- / Motorradfahren</label>
+            <label><input type="checkbox" name="akt" value="Kontakt zu Kranken/Blut"> Kontakt zu Kranken, Blut oder Körperflüssigkeiten</label>
+            <label><input type="checkbox" name="akt" value="Essen an Straßenständen/bei Einheimischen"> Essen an Straßenständen / bei Einheimischen</label>
+            <label><input type="checkbox" name="akt" value="Großveranstaltungen/Massenansammlungen"> Großveranstaltungen / Massenansammlungen</label>
+            <label><input type="checkbox" name="akt" value="Geplante medizinische Behandlung im Ausland"> Geplante medizinische/zahnärztliche Behandlung oder Tattoo im Ausland</label>
+            <label><input type="checkbox" name="akt" value="Keine besonderen"> Keine der genannten</label>
+          </div>
+        </div>
+        <div class="q" data-q="Ärztliche Versorgung vor Ort">
+          <span class="ql">Ist am Reiseziel ärztliche Versorgung schnell erreichbar (unter 24 Stunden)?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="versorgung" value="ja"> ja</label>
+            <label><input type="radio" name="versorgung" value="nein"> nein</label>
+            <label><input type="radio" name="versorgung" value="weiß nicht"> weiß nicht</label>
+          </div>
+        </div>
+        <div class="q" data-q="Erfahrung mit Tropenreisen">
+          <span class="ql">Waren Sie bereits in tropischen oder subtropischen Ländern?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="tropen" value="nein"> nein</label>
+            <label><input type="radio" name="tropen" value="ja"> ja</label>
+          </div>
+        </div>
+        <div class="q" data-q="Frühere Reiseziele / Erkrankungen auf Reisen" data-if="tropen=ja">
+          <input type="text" placeholder="Wo? Gab es Erkrankungen auf/nach der Reise (z. B. Malaria, Durchfall, Dengue)?">
+        </div>
+      </fieldset>
+
+      <!-- ===================== 4 IMPFSTATUS ===================== -->
+      <fieldset class="step" data-title="Bisherige Impfungen" hidden>
+        <legend>4. Bisherige Impfungen</legend>
+        <div class="q" data-q="Impfpass vorhanden">
+          <span class="ql req">Liegt Ihnen Ihr Impfpass vor?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="impfpass" value="ja, Angaben daraus übernommen" required> ja, ich übertrage die Angaben</label>
+            <label><input type="radio" name="impfpass" value="ja, bringe ihn zum Termin mit"> ja, ich bringe ihn zum Termin mit</label>
+            <label><input type="radio" name="impfpass" value="nein / verloren"> nein / verloren</label>
+          </div>
+        </div>
+        <p class="intro">Bitte geben Sie – soweit bekannt – an, ob Sie geimpft sind und in welchem Jahr die letzte Impfung war. Unbekannte Angaben lassen Sie einfach leer oder wählen „weiß nicht“.</p>
+        <table class="vacc">
+          <thead><tr><th>Impfung</th><th>Geimpft?</th><th>Jahr der letzten Dosis</th></tr></thead>
+          <tbody id="vaccRows"></tbody>
+        </table>
+        <div class="q" data-q="Durchgemachte Erkrankungen" style="margin-top:20px">
+          <span class="ql">Haben Sie eine der folgenden Erkrankungen sicher durchgemacht?</span>
+          <div class="opts">
+            <label><input type="checkbox" name="durchgemacht" value="Hepatitis A"> Hepatitis A</label>
+            <label><input type="checkbox" name="durchgemacht" value="Hepatitis B"> Hepatitis B</label>
+            <label><input type="checkbox" name="durchgemacht" value="Windpocken"> Windpocken</label>
+            <label><input type="checkbox" name="durchgemacht" value="Masern"> Masern</label>
+            <label><input type="checkbox" name="durchgemacht" value="Dengue-Fieber"> Dengue-Fieber</label>
+            <label><input type="checkbox" name="durchgemacht" value="Malaria"> Malaria</label>
+          </div>
+        </div>
+        <div class="q" data-q="Impfungen in den letzten 4 Wochen">
+          <label class="ql" for="kuerzlich">Wurden Sie in den letzten 4 Wochen geimpft? Wenn ja, wogegen?</label>
+          <input type="text" id="kuerzlich" placeholder="optional">
+        </div>
+      </fieldset>
+
+      <!-- ===================== 5 GESUNDHEIT ===================== -->
+      <fieldset class="step" data-title="Gesundheitszustand" hidden>
+        <legend>5. Gesundheitszustand und Medikamente</legend>
+        <p class="intro">Diese Angaben sind wichtig, da einige Impfstoffe (v. a. Lebendimpfstoffe) bei bestimmten Erkrankungen oder Therapien nicht gegeben werden dürfen.</p>
+        <div class="q" data-q="Bekannte Erkrankungen">
+          <span class="ql req">Bestehen bei Ihnen folgende Erkrankungen?</span>
+          <div class="opts" data-min-one>
+            <label><input type="checkbox" name="erkr" value="Keine"> Keine</label>
+            <label><input type="checkbox" name="erkr" value="Herz-Kreislauf-Erkrankung"> Herz-Kreislauf-Erkrankung</label>
+            <label><input type="checkbox" name="erkr" value="Lungenerkrankung/Asthma"> Lungenerkrankung / Asthma</label>
+            <label><input type="checkbox" name="erkr" value="Diabetes"> Diabetes</label>
+            <label><input type="checkbox" name="erkr" value="Nierenerkrankung"> Nierenerkrankung</label>
+            <label><input type="checkbox" name="erkr" value="Lebererkrankung"> Lebererkrankung</label>
+            <label><input type="checkbox" name="erkr" value="Epilepsie/neurologische Erkrankung"> Epilepsie / neurologische Erkrankung</label>
+            <label><input type="checkbox" name="erkr" value="Psychische Erkrankung"> Psychische Erkrankung (z. B. Depression)</label>
+            <label><input type="checkbox" name="erkr" value="Autoimmunerkrankung/Rheuma/CED"> Autoimmunerkrankung / Rheuma / chron. Darmentzündung</label>
+            <label><input type="checkbox" name="erkr" value="Krebserkrankung"> Krebserkrankung (aktuell oder früher)</label>
+            <label><input type="checkbox" name="erkr" value="HIV-Infektion"> HIV-Infektion</label>
+            <label><input type="checkbox" name="erkr" value="Blutgerinnungsstörung"> Blutgerinnungsstörung</label>
+            <label><input type="checkbox" name="erkr" value="Sonstige"> Sonstige</label>
+          </div>
+        </div>
+        <div class="q" data-q="Erkrankungen – Details" data-if="erkr=*!Keine"><textarea placeholder="Bitte kurz erläutern (Diagnose, seit wann, aktueller Stand)"></textarea></div>
+
+        <div class="q" data-q="Immunsuppressive Therapie">
+          <span class="ql req">Nehmen Sie Medikamente, die das Immunsystem schwächen, oder haben Sie diese in den letzten 12 Monaten genommen?</span>
+          <p class="hint">z. B. Kortison (Tabletten/Spritzen) über längere Zeit, Methotrexat, Biologika (z. B. Adalimumab), Chemotherapie, Bestrahlung</p>
+          <div class="opts inline">
+            <label><input type="radio" name="immunsupp" value="nein" required> nein</label>
+            <label><input type="radio" name="immunsupp" value="ja"> ja</label>
+            <label><input type="radio" name="immunsupp" value="unsicher"> unsicher</label>
+          </div>
+        </div>
+        <div class="q" data-q="Immunsuppression – Details" data-if="immunsupp=ja|unsicher"><input type="text" placeholder="Welches Medikament, Dosis, seit/bis wann?"></div>
+
+        <div class="q" data-q="Thymus-Erkrankung / Thymusentfernung">
+          <span class="ql req">Hatten Sie eine Erkrankung oder Entfernung der Thymusdrüse (Bries), z. B. Myasthenie oder Herz-OP im Kindesalter?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="thymus" value="nein" required> nein</label>
+            <label><input type="radio" name="thymus" value="ja"> ja</label>
+            <label><input type="radio" name="thymus" value="weiß nicht"> weiß nicht</label>
+          </div>
+        </div>
+        <div class="q" data-q="Milz entfernt / Funktionsstörung">
+          <span class="ql">Wurde Ihre Milz entfernt oder ist ihre Funktion gestört?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="milz" value="nein"> nein</label>
+            <label><input type="radio" name="milz" value="ja"> ja</label>
+          </div>
+        </div>
+        <div class="q" data-q="Organ-/Stammzelltransplantation">
+          <span class="ql">Hatten Sie eine Organ- oder Stammzelltransplantation?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="tx" value="nein"> nein</label>
+            <label><input type="radio" name="tx" value="ja"> ja</label>
+          </div>
+        </div>
+        <div class="q" data-q="Blutprodukte/Immunglobuline (letzte 12 Monate)">
+          <span class="ql">Haben Sie in den letzten 12 Monaten Blutprodukte oder Immunglobuline erhalten?</span>
+          <div class="opts inline">
+            <label><input type="radio" name="blut" value="nein"> nein</label>
+            <label><input type="radio" name="blut" value="ja"> ja</label>
+          </div>
+        </div>
+        <div class="q" data-q="Blutverdünnende Medikamente">
+          <span class="ql req">Nehmen Sie blutverdünnende Medikamente?</span>
+          <p class="hint">z. B. Marcumar/Phenprocoumon, Apixaban, Rivaroxaban, Edoxaban, Dabigatran, Clopidogrel</p>
+          <div class="opts inline">
+            <label><input type="radio" name="antikoag" value="nein" required> nein</label>
+            <label><input type="radio" name="antikoag" value="ja"> ja</label>
+          </div>
+        </div>
+        <div class="q" data-q="Regelmäßige Medikamente">
+          <label class="ql" for="medis">Welche Medikamente nehmen Sie regelmäßig ein (inkl. Pille, Nahrungsergänzung)?</label>
+          <textarea id="medis" placeholder="Name, Dosis – oder „keine“"></textarea>
+        </div>
+        <div class="q" data-q="Schwangerschaft / Stillzeit" data-if="geschlecht=weiblich|divers">
+          <span class="ql">Schwangerschaft / Stillzeit</span>
+          <div class="opts inline">
+            <label><input type="radio" name="schwanger" value="nein"> nicht zutreffend</label>
+            <label><input type="radio" name="schwanger" value="schwanger"> zurzeit schwanger</label>
+            <label><input type="radio" name="schwanger" value="stillend"> ich stille</label>
+            <label><input type="radio" name="schwanger" value="Schwangerschaft in den nächsten 3 Monaten geplant"> Schwangerschaft in den nächsten 3 Monaten geplant</label>
+          </div>
+        </div>
+        <div class="q" data-q="Schwangerschaftswoche / Entbindungstermin" data-if="schwanger=schwanger"><input type="text" placeholder="SSW bzw. errechneter Termin"></div>
+      </fieldset>
+
+      <!-- ===================== 6 ALLERGIEN & UNVERTRÄGLICHKEITEN ===================== -->
+      <fieldset class="step" data-title="Allergien & Unverträglichkeiten" hidden>
+        <legend>6. Allergien und Unverträglichkeiten</legend>
+        <div class="q" data-q="Allergien">
+          <span class="ql req">Sind bei Ihnen Allergien bekannt?</span>
+          <p class="hint">Einige Impfstoffe enthalten Spuren von Hühnereiweiß, Gelatine, Antibiotika, Hefe oder Formaldehyd.</p>
+          <div class="opts" data-min-one>
+            <label><input type="checkbox" name="allergie" value="Keine bekannt"> Keine bekannt</label>
+            <label><input type="checkbox" name="allergie" value="Hühnereiweiß/Ei"> Hühnereiweiß / Ei</label>
+            <label><input type="checkbox" name="allergie" value="Gelatine"> Gelatine</label>
+            <label><input type="checkbox" name="allergie" value="Antibiotika (Neomycin, Gentamicin, Streptomycin, Polymyxin B)"> Antibiotika (z. B. Neomycin, Gentamicin, Streptomycin, Polymyxin B)</label>
+            <label><input type="checkbox" name="allergie" value="Penicillin/andere Antibiotika"> Penicillin / andere Antibiotika</label>
+            <label><input type="checkbox" name="allergie" value="Formaldehyd"> Formaldehyd</label>
+            <label><input type="checkbox" name="allergie" value="Hefe"> Hefe</label>
+            <label><input type="checkbox" name="allergie" value="Latex"> Latex</label>
+            <label><input type="checkbox" name="allergie" value="Polyethylenglykol (PEG)/Polysorbat"> Polyethylenglykol (PEG) / Polysorbat</label>
+            <label><input type="checkbox" name="allergie" value="Andere Medikamente"> Andere Medikamente</label>
+            <label><input type="checkbox" name="allergie" value="Insektengift"> Insektengift (Biene/Wespe)</label>
+            <label><input type="checkbox" name="allergie" value="Nahrungsmittel"> Nahrungsmittel</label>
+            <label><input type="checkbox" name="allergie" value="Sonstige"> Sonstige</label>
+          </div>
+        </div>
+        <div class="q" data-q="Allergien – Details / Art der Reaktion" data-if="allergie=*!Keine bekannt"><textarea placeholder="Wogegen genau? Wie äußerte sich die Reaktion (z. B. Hautausschlag, Atemnot, Kreislaufschock)?"></textarea></div>
+
+        <div class="q" data-q="Unverträglichkeiten">
+          <span class="ql">Bestehen Unverträglichkeiten?</span>
+          <div class="opts">
+            <label><input type="checkbox" name="unvertr" value="Laktose-/Galaktoseintoleranz"> Laktose- / Galaktoseintoleranz</label>
+            <label><input type="checkbox" name="unvertr" value="Hereditäre Fruktoseintoleranz"> Erbliche (hereditäre) Fruktoseintoleranz</label>
+            <label><input type="checkbox" name="unvertr" value="Medikamentenunverträglichkeit"> Unverträglichkeit von Medikamenten</label>
+            <label><input type="checkbox" name="unvertr" value="Sonstige"> Sonstige</label>
+          </div>
+        </div>
+        <div class="q" data-q="Unverträglichkeiten – Details" data-if="unvertr=*"><input type="text" placeholder="Bitte erläutern"></div>
+
+        <div class="q" data-q="Frühere Impfreaktionen">
+          <span class="ql req">Hatten Sie nach früheren Impfungen Beschwerden?</span>
+          <div class="opts" data-min-one>
+            <label><input type="checkbox" name="impfreakt" value="Keine"> Keine</label>
+            <label><input type="checkbox" name="impfreakt" value="Starke Lokalreaktion"> Starke Rötung/Schwellung an der Einstichstelle</label>
+            <label><input type="checkbox" name="impfreakt" value="Hohes Fieber"> Hohes Fieber</label>
+            <label><input type="checkbox" name="impfreakt" value="Allergische Reaktion/Anaphylaxie"> Allergische Reaktion / Atemnot / Schock</label>
+            <label><input type="checkbox" name="impfreakt" value="Ohnmacht/Kreislaufreaktion"> Ohnmacht / Kreislaufprobleme bei Spritzen</label>
+            <label><input type="checkbox" name="impfreakt" value="Guillain-Barré-Syndrom/neurologische Reaktion"> Nervenlähmung (z. B. Guillain-Barré-Syndrom)</label>
+            <label><input type="checkbox" name="impfreakt" value="Sonstige"> Sonstige</label>
+          </div>
+        </div>
+        <div class="q" data-q="Impfreaktion – Details" data-if="impfreakt=*!Keine"><input type="text" placeholder="Nach welcher Impfung? Wann? Was genau?"></div>
+      </fieldset>
+
+      <!-- ===================== 7 BERATUNGSWÜNSCHE & EINWILLIGUNG ===================== -->
+      <fieldset class="step" data-title="Wünsche & Einwilligung" hidden>
+        <legend>7. Beratungswünsche und Einwilligung</legend>
+        <div class="q" data-q="Zusätzlicher Beratungswunsch">
+          <span class="ql">Wozu wünschen Sie zusätzlich eine Beratung?</span>
+          <div class="opts">
+            <label><input type="checkbox" name="beratung" value="Malariaprophylaxe/Notfallmedikation"> Malariaprophylaxe / Notfall-Selbstbehandlung</label>
+            <label><input type="checkbox" name="beratung" value="Reiseapotheke"> Reiseapotheke</label>
+            <label><input type="checkbox" name="beratung" value="Mücken-/Insektenschutz"> Mücken- / Insektenschutz</label>
+            <label><input type="checkbox" name="beratung" value="Reisedurchfall/Lebensmittelhygiene"> Reisedurchfall / Lebensmittelhygiene</label>
+            <label><input type="checkbox" name="beratung" value="Höhenkrankheit"> Höhenkrankheit</label>
+            <label><input type="checkbox" name="beratung" value="Thromboseprophylaxe (Langstreckenflug)"> Thromboseprophylaxe (Langstreckenflug)</label>
+            <label><input type="checkbox" name="beratung" value="Reisen mit chronischer Erkrankung/Medikamenten"> Reisen mit chronischer Erkrankung / Medikamenten (inkl. Bescheinigung)</label>
+            <label><input type="checkbox" name="beratung" value="Sexuell übertragbare Infektionen"> Schutz vor sexuell übertragbaren Infektionen</label>
+          </div>
+        </div>
+        <div class="q" data-q="Terminwunsch / Anmerkungen">
+          <label class="ql" for="anm">Terminwunsch, Fragen oder Anmerkungen</label>
+          <textarea id="anm" placeholder="z. B. bevorzugte Tage/Uhrzeiten"></textarea>
+        </div>
+        <div class="box">
+          <strong>Hinweis zu den Kosten:</strong> Reiseimpfungen sind in der Regel keine Leistung der gesetzlichen Krankenversicherung und werden privat nach GOÄ abgerechnet.
+          Viele Krankenkassen erstatten die Kosten jedoch ganz oder teilweise als freiwillige Satzungsleistung – bitte erkundigen Sie sich vorab bei Ihrer Kasse.
+        </div>
+        <div class="q" data-q="Bestätigung">
+          <div class="opts" style="grid-template-columns:1fr">
+            <label><input type="checkbox" name="bestaetigung" value="Angaben nach bestem Wissen gemacht" required> Ich habe die Angaben nach bestem Wissen und Gewissen gemacht. <span class="req"></span></label>
+            <label><input type="checkbox" name="datenschutz" value="Einwilligung Datenverarbeitung erteilt" required>
+              <span>Ich willige ein, dass meine Angaben einschließlich meiner Gesundheitsdaten zum Zweck der reisemedizinischen Beratung verarbeitet werden (Art. 9 Abs. 2 lit. a DSGVO). Die <a href="#" id="dsLink" target="_blank" rel="noopener">Datenschutzerklärung</a> habe ich zur Kenntnis genommen. Die Einwilligung kann ich jederzeit widerrufen. <span class="req"></span></span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===================== 8 ZUSAMMENFASSUNG ===================== -->
+      <section class="step" data-title="Zusammenfassung" hidden id="summaryStep">
+        <div class="sum-head"><svg aria-hidden="true"><use href="#mark"/></svg><h2>Zusammenfassung</h2></div>
+        <p class="no-print intro">Bitte prüfen Sie Ihre Angaben. Mit „Zurück“ können Sie Korrekturen vornehmen.</p>
+        <p class="print-only" id="printMeta"></p>
+        <div id="summary"></div>
+        <div id="sendStatus" class="box no-print" hidden></div>
+      </section>
+
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav no-print">
+        <button type="button" id="back">Zurück</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" id="print" hidden>Drucken</button>
+          <button type="button" class="primary" id="mailPdf" hidden>PDF per E-Mail an die Praxis</button>
+          <button type="button" class="primary" id="send" hidden>An die Praxis senden</button>
+          <button type="button" class="primary" id="next">Weiter</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="in">
+    <span>© Dr. med. Jochen Schröder</span>
+    <a href="impressum.html">Impressum / Datenschutz</a>
+  </div>
+</footer>
+
+<datalist id="laender"></datalist>
+
+<template id="destTpl">
+  <div class="dest q">
+    <h4></h4>
+    <button type="button" class="small rm no-print">Entfernen</button>
+    <div class="grid">
+      <div><label class="ql">Land</label><input type="text" list="laender" data-prefix="" required></div>
+      <div><label class="ql">Region / Orte</label><input type="text" data-prefix="Region: " placeholder="optional"></div>
+      <div><label class="ql">von</label><input type="date" data-prefix="von "></div>
+      <div><label class="ql">bis</label><input type="date" data-prefix="bis "></div>
+    </div>
+  </div>
+</template>
+
+<script>
+/* =====================================================================
+   KONFIGURATION – bitte an Ihre Praxis anpassen
+   ===================================================================== */
+const CONFIG = {
+  praxisName:    "Praxis Dr. med. Jochen Schröder",
+  praxisTelefon: "0345 27976800",
+  praxisEmail:   "info@hausarzt-schroeder.de",   /* Empfänger für das PDF */
+  datenschutzUrl:"impressum.html",
+  /* Optional: HTTPS-Endpunkt Ihres (DSGVO-konformen, verschlüsselten) Formular-
+     Backends. Leer lassen = keine Datenübertragung; Patient/in druckt die
+     Zusammenfassung bzw. speichert sie als PDF und bringt sie zum Termin mit. */
+  submitUrl:     "",
+  /* Automatische Hinweise für das ärztliche Gespräch in der Zusammenfassung anzeigen? */
+  zeigeHinweise: true
+};
+
+/* Schriftzüge in TT Norms Pro Bold als Konturen (Einheiten bei Schriftgröße 100, relativer SVG-Pfad).
+   Werden für die Überschrift der Seite und den Kopf des PDFs verwendet. */
+const OUTLINE = {
+  titel: { w: 1220, h: 92, d: "m0 71l0-70l52 0l0 14l-37 0l0 17l29 0l0 14l-29 0l0 25l-15 0zm58 0l0-49l13 0l0 7l1 0q1-2 3-4l0 0q2-1 5-3q2-1 6-1l0 0l1 0l0 15q0-1-1-1l0 0q-1 0-2 0q0 0-1 0l0 0q-5 0-9 4q-3 3-3 9l0 0l0 23l-13 0zm50 1l0 0q-3 0-6-1q-3-1-5-3q-2-2-3-4q-1-3-1-6l0 0q0-6 4-10q4-4 11-6l0 0l15-2q0-3-3-5q-2-2-5-2l0 0q-3 0-5 1q-2 1-4 2l0 0q-1 1-2 3l0 0l-8-8q2-3 5-5l0 0q2-2 6-3q4-2 9-2l0 0q4 0 8 2q4 1 7 4q3 2 4 6q2 3 2 8l0 0l0 30l-14 0l0-6l0 0q-2 2-4 4l0 0q-2 1-5 2q-2 1-6 1zm5-11l0 0q4 0 7-3q3-3 3-8l0 0l0-1l-11 2q-3 1-4 2q-1 1-1 3l0 0q0 2 1 4q2 1 5 1zm57 31l0 0q-5 0-9-2q-4-1-7-3l0 0q-3-2-5-5l0 0l8-8q2 1 4 3l0 0q1 1 4 2q2 1 5 1l0 0q3 0 5-1q3-1 4-3q2-2 3-4q1-3 1-6l0 0l0-4l0 0q-2 2-4 4l0 0q-2 2-5 3q-3 1-6 1l0 0q-5 0-8-2q-4-2-7-5q-3-3-5-8q-1-4-1-9l0 0q0-6 1-10q2-5 5-8q3-3 7-5q3-2 8-2l0 0q3 0 6 1q3 2 5 3l0 0q2 2 4 4l0 0l0 0l0-7l14 0l0 44q0 6-2 10q-2 5-6 9q-3 3-8 5q-5 2-11 2zm2-34l0 0q4 0 8-4q3-3 3-8l0 0q0-6-3-9q-4-3-8-3l0 0q-5 0-9 3q-3 3-3 9l0 0q0 5 3 8q4 4 9 4zm61 14l0 0q-6 0-11-2q-4-2-8-5q-3-4-5-9q-2-4-2-9l0 0q0-6 2-10q2-5 5-8q4-4 8-6q5-2 10-2l0 0q5 0 10 2q4 2 7 5q4 4 6 8q2 4 2 10l0 0q0 1-1 2q0 1 0 2l0 0q0 1 0 2l0 0l-35 0q1 3 4 5q3 3 9 3l0 0q3 0 5-1q3-1 4-2l0 0q2-1 4-2l0 0l7 9q-3 2-6 4l0 0q-3 2-6 3q-4 1-9 1zm-12-30l22 0q-2-4-4-6q-3-3-7-3l0 0q-5 0-8 3q-2 2-3 6l0 0zm76 30l0 0q-4 0-7-1q-3-1-5-3l0 0q-2-2-4-4l0 0l0 0l0 7l-14 0l0-70l14 0l0 28l0 0q2-2 4-4l0 0q2-1 5-3q3-1 7-1l0 0q4 0 8 2q4 2 7 5q3 4 5 8q2 5 2 11l0 0q0 5-2 10q-2 5-5 8q-3 3-7 5q-4 2-8 2zm-4-12l0 0q2 0 4-1q3-1 4-3q2-2 3-4q1-3 1-5l0 0q0-3-1-6q-1-2-3-4q-1-1-4-2q-2-1-4-1l0 0q-3 0-5 1q-3 1-4 2q-2 2-3 4q-1 3-1 6l0 0q0 2 1 5q1 2 3 4q1 2 4 3q2 1 5 1zm59 12l0 0q-6 0-11-2q-4-2-8-5q-3-4-5-9q-2-4-2-9l0 0q0-6 2-10q2-5 5-8q4-4 8-6q5-2 11-2l0 0q5 0 10 2q4 2 8 6q4 3 6 8q2 4 2 10l0 0q0 5-2 9q-2 5-6 9q-4 3-8 5q-5 2-10 2zm0-12l0 0q2 0 4-1q3-1 4-3q2-2 3-4q1-3 1-5l0 0q0-3-1-6q-1-2-3-4q-1-1-4-2q-2-1-4-1l0 0q-3 0-5 1q-3 1-4 2q-2 2-3 4q-1 3-1 6l0 0q0 2 1 5q1 2 3 4q1 2 4 3q2 1 5 1zm56 32l0 0q-5 0-9-2q-4-1-7-3l0 0q-3-2-5-5l0 0l8-8q2 1 4 3l0 0q1 1 4 2q2 1 5 1l0 0q3 0 5-1q3-1 4-3q2-2 3-4q1-3 1-6l0 0l0-4l0 0q-2 2-4 4l0 0q-2 2-5 3q-3 1-6 1l0 0q-5 0-8-2q-4-2-7-5q-3-3-5-8q-1-4-1-9l0 0q0-6 1-10q2-5 5-8q3-3 7-5q3-2 8-2l0 0q3 0 6 1q3 2 5 3l0 0q2 2 4 4l0 0l0 0l0-7l14 0l0 44q0 6-2 10q-2 5-6 9q-3 3-8 5q-5 2-11 2zm2-34l0 0q4 0 8-4q3-3 3-8l0 0q0-6-3-9q-4-3-8-3l0 0q-5 0-9 3q-3 3-3 9l0 0q0 5 3 8q4 4 9 4zm61 14l0 0q-6 0-11-2q-4-2-8-5q-3-4-5-9q-2-4-2-9l0 0q0-6 2-10q2-5 5-8q4-4 8-6q5-2 10-2l0 0q5 0 10 2q4 2 7 5q4 4 6 8q2 4 2 10l0 0q0 1-1 2q0 1 0 2l0 0q0 1 0 2l0 0l-35 0q1 3 4 5q3 3 9 3l0 0q3 0 5-1q3-1 4-2l0 0q2-1 4-2l0 0l7 9q-3 2-6 4l0 0q-3 2-6 3q-4 1-9 1zm-12-30l22 0q-2-4-4-6q-3-3-7-3l0 0q-5 0-8 3q-2 2-3 6l0 0zm46 29l0-49l13 0l0 7l1 0q1-2 3-4l0 0q2-1 5-3q2-1 6-1l0 0q4 0 7 1q3 2 6 5q2 2 4 6q1 4 1 9l0 0l0 29l-13 0l0-27q0-5-3-7q-2-3-6-3l0 0q-5 0-8 3q-3 3-3 8l0 0l0 26l-13 0zm83 0l0-70l31 0q5 0 10 2q4 1 7 5q4 3 5 7q2 4 2 10l0 0q0 6-2 10q-2 4-4 6l0 0q-3 3-6 4l0 0l15 26l-17 0l-12-23l-14 0l0 23l-15 0zm15-37l15 0q4 0 7-3q3-2 3-6l0 0q0-5-3-7q-3-3-7-3l0 0l-15 0l0 19zm75 38l0 0q-6 0-11-2q-4-2-8-5q-3-4-5-9q-2-4-2-9l0 0q0-6 2-10q2-5 5-8q4-4 8-6q5-2 10-2l0 0q5 0 10 2q4 2 7 5q4 4 6 8q2 4 2 10l0 0q0 1-1 2q0 1 0 2l0 0q0 1 0 2l0 0l-35 0q1 3 4 5q3 3 9 3l0 0q3 0 5-1q3-1 4-2l0 0q2-1 4-2l0 0l7 9q-3 2-6 4l0 0q-3 2-6 3q-4 1-9 1zm-12-30l22 0q-2-4-4-6q-3-3-7-3l0 0q-5 0-8 3q-2 2-3 6l0 0zm46 29l0-49l13 0l0 49l-13 0zm6-55l0 0q-3 0-5-3q-2-2-2-5l0 0q0-3 2-5q2-2 5-2l0 0q4 0 6 2q2 2 2 5l0 0q0 3-2 5q-3 3-6 3zm36 56l0 0q-5 0-9-1q-4-2-7-3l0 0q-3-2-5-5l0 0l8-8q2 1 4 2l0 0q1 1 4 2q2 1 5 1l0 0q3 0 5-1q1-1 1-2l0 0q0-2-2-3q-2-1-4-2q-3-1-6-2q-4-1-6-3q-3-2-5-4q-2-3-2-7l0 0q0-3 1-6q2-2 4-4q3-3 6-4q4-1 9-1l0 0q4 0 8 1q3 1 6 3l0 0q3 2 5 4l0 0l-8 8q-2-1-3-2l0 0q-2-1-4-1q-2-1-4-1l0 0q-3 0-4 1q-1 1-1 2l0 0q0 1 1 2q2 1 5 2q3 1 6 2q3 2 6 3q3 2 5 5q2 3 2 7l0 0q0 3-2 6q-1 2-4 4q-2 3-6 4q-4 1-9 1zm53 0l0 0q-6 0-11-2q-4-2-8-5q-3-4-5-9q-2-4-2-9l0 0q0-6 2-10q2-5 5-8q4-4 8-6q5-2 10-2l0 0q5 0 10 2q4 2 7 5q4 4 6 8q2 4 2 10l0 0q0 1-1 2q0 1 0 2l0 0q0 1 0 2l0 0l-35 0q1 3 4 5q3 3 9 3l0 0q3 0 5-1q3-1 4-2l0 0q2-1 4-2l0 0l7 9q-3 2-6 4l0 0q-3 2-6 3q-4 1-9 1zm-12-30l22 0q-2-4-4-6q-3-3-7-3l0 0q-5 0-8 3q-2 2-3 6l0 0zm46 29l0-49l13 0l0 49l-13 0zm6-55l0 0q-3 0-5-3q-2-2-2-5l0 0q0-3 2-5q2-2 5-2l0 0q4 0 6 2q2 2 2 5l0 0q0 3-2 5q-3 3-6 3zm20 55l0-49l14 0l0 7l0 0q1-2 3-4l0 0q2-1 4-3q3-1 7-1l0 0q3 0 6 1q3 2 5 3l0 0q2 2 3 5l0 0l1 0q1-3 4-5l0 0q2-1 5-3q3-1 7-1l0 0q3 0 6 1q3 2 6 4q2 3 3 6q2 4 2 9l0 0l0 30l-14 0l0-28q0-5-2-7q-2-2-6-2l0 0q-4 0-7 3q-2 3-2 7l0 0l0 27l-14 0l0-28q0-5-2-7q-2-2-6-2l0 0q-4 0-7 3q-2 3-2 7l0 0l0 27l-14 0zm89 21l0-70l13 0l0 7l1 0q1-2 3-4l0 0q2-1 5-3q3-1 7-1l0 0q4 0 8 2q4 2 7 5q3 4 5 8q2 5 2 11l0 0q0 5-2 10q-2 5-5 8q-3 3-7 5q-4 2-8 2l0 0q-4 0-7-1q-3-1-5-3l0 0q-2-2-3-4l0 0l-1 0l0 28l-13 0zm25-32l0 0q3 0 5-1q2-1 4-3q2-2 3-4q1-3 1-5l0 0q0-3-1-6q-1-2-3-4q-2-1-4-2q-2-1-5-1l0 0q-3 0-5 1q-2 1-4 2q-2 2-3 4q0 3 0 6l0 0q0 2 0 5q1 2 3 4q2 2 4 3q2 1 5 1zm39 11l0-35l-7 0l0-13l7 0l0-5q0-9 5-13q4-5 12-5l0 0q1 0 3 0q2 1 3 1l0 0q1 0 3 1l0 0l0 12q-1 0-2 0l0 0q-1-1-2-1q-1 0-2 0l0 0q-3 0-5 2q-1 2-1 5l0 0l0 3l11 0l0 13l-11 0l0 35l-14 0zm52 1l0 0q-4 0-7-1q-3-2-6-5q-2-2-4-6q-1-4-1-8l0 0l0-30l14 0l0 28q0 4 2 7q2 2 7 2l0 0q4 0 7-3q3-3 3-8l0 0l0-26l14 0l0 49l-14 0l0-7l0 0q-2 2-4 4l0 0q-2 2-5 3q-2 1-6 1zm42-1l0-49l13 0l0 7l1 0q1-2 3-4l0 0q2-1 5-3q2-1 6-1l0 0q4 0 7 1q3 2 6 5q2 2 4 6q1 4 1 9l0 0l0 29l-13 0l0-27q0-5-3-7q-2-3-6-3l0 0q-5 0-8 3q-3 3-3 8l0 0l0 26l-13 0zm80 21l0 0q-6 0-10-2q-4-1-7-3l0 0q-3-2-5-5l0 0l9-8q1 1 3 3l0 0q2 1 4 2q3 1 6 1l0 0q2 0 5-1q2-1 4-3q2-2 3-4q1-3 1-6l0 0l0-4l-1 0q-1 2-4 4l0 0q-1 2-4 3q-3 1-7 1l0 0q-4 0-8-2q-4-2-7-5q-2-3-4-8q-2-4-2-9l0 0q0-6 2-10q2-5 4-8q3-3 7-5q4-2 8-2l0 0q4 0 7 1q3 2 4 3l0 0q3 2 4 4l0 0l1 0l0-7l13 0l0 44q0 6-2 10q-2 5-5 9q-4 3-9 5q-5 2-10 2zm1-34l0 0q5 0 8-4q4-3 4-8l0 0q0-6-4-9q-3-3-8-3l0 0q-5 0-8 3q-3 3-3 9l0 0q0 5 3 8q3 4 8 4z" },
+  praxis: { w: 1480, h: 73, d: "m0 72l0-70l30 0q5 0 10 1q4 2 8 5q3 3 5 8q2 4 2 9l0 0q0 5-2 9q-2 5-5 8q-4 3-8 5q-5 2-10 2l0 0l-15 0l0 23l-15 0zm15-37l14 0q5 0 7-3q3-3 3-7l0 0q0-4-3-7q-2-2-7-2l0 0l-14 0l0 19zm49 37l0-49l13 0l0 7l1 0q1-3 3-4l0 0q2-2 5-3q2-1 6-1l0 0l1 0l0 14q0 0-1 0l0 0q-1 0-2 0q0 0-1 0l0 0q-5 0-9 3q-3 4-3 10l0 0l0 23l-13 0zm50 1l0 0q-3 0-6-2q-3-1-5-2q-2-2-3-5q-1-2-1-5l0 0q0-6 4-11q4-4 11-5l0 0l15-3q0-3-3-5q-2-1-5-1l0 0q-3 0-5 0q-2 1-4 2l0 0q-1 2-2 3l0 0l-8-8q2-3 5-5l0 0q2-1 6-3q4-1 9-1l0 0q4 0 8 1q4 2 7 4q3 3 4 6q2 4 2 8l0 0l0 31l-14 0l0-6l0 0q-2 2-4 3l0 0q-2 1-5 2q-2 2-6 2zm5-11l0 0q4 0 7-4q3-3 3-7l0 0l0-1l-11 2q-3 0-4 1q-1 2-1 4l0 0q0 2 1 3q2 2 5 2zm30 10l17-25l-16-24l15 0l9 15l1 0l9-15l16 0l-17 24l18 25l-16 0l-10-16l-1 0l-10 16l-15 0zm58 0l0-49l13 0l0 49l-13 0zm6-56l0 0q-3 0-5-2q-2-2-2-5l0 0q0-3 2-6q2-2 5-2l0 0q4 0 6 2q2 3 2 6l0 0q0 3-2 5q-3 2-6 2zm36 57l0 0q-5 0-9-2q-4-1-7-3l0 0q-3-2-5-4l0 0l8-9q2 2 4 3l0 0q1 1 4 2q2 1 5 1l0 0q3 0 5-1q1-1 1-3l0 0q0-1-2-2q-2-1-4-2q-3-1-6-2q-4-1-6-3q-3-2-5-5q-2-2-2-6l0 0q0-3 1-6q2-3 4-5q3-2 6-3q4-1 9-1l0 0q4 0 8 1q3 1 6 2l0 0q3 2 5 4l0 0l-8 9q-2-2-3-2l0 0q-2-1-4-2q-2 0-4 0l0 0q-3 0-4 0q-1 1-1 3l0 0q0 1 1 2q2 1 5 2q3 1 6 2q3 1 6 3q3 2 5 4q2 3 2 7l0 0q0 3-2 6q-1 3-4 5q-2 2-6 3q-4 2-9 2zm53-1l0-70l26 0q8 0 14 2q7 3 12 8q5 4 8 11q3 6 3 14l0 0q0 7-3 13q-3 7-8 11q-5 5-12 8q-6 3-14 3l0 0l-26 0zm15-14l11 0q4 0 8-2q4-2 7-4q3-3 4-7q2-4 2-8l0 0q0-5-2-9q-1-4-4-6q-3-3-7-5q-4-1-8-1l0 0l-11 0l0 42zm59 14l0-49l13 0l0 7l1 0q1-3 3-4l0 0q2-2 5-3q2-1 6-1l0 0l1 0l0 14q0 0-1 0l0 0q-1 0-2 0q0 0-1 0l0 0q-5 0-9 3q-3 4-3 10l0 0l0 23l-13 0zm39 1l0 0q-3 0-6-3q-2-2-2-5l0 0q0-4 2-6q3-2 6-2l0 0q3 0 6 2q2 2 2 6l0 0q0 3-2 5q-3 3-6 3zm40-1l0-49l13 0l0 7l1 0q1-3 3-4l0 0q1-2 4-3q2-1 6-1l0 0q4 0 7 1q3 1 4 3l0 0q2 2 4 4l0 0l0 0q2-2 4-4l0 0q2-2 5-3q3-1 7-1l0 0q4 0 7 1q3 1 5 4q2 2 4 6q1 4 1 8l0 0l0 31l-13 0l0-29q0-4-3-6q-2-2-5-2l0 0q-5 0-7 2q-3 3-3 8l0 0l0 27l-13 0l0-29q0-4-3-6q-2-2-5-2l0 0q-5 0-7 2q-3 3-3 8l0 0l0 27l-13 0zm111 1l0 0q-5 0-10-2q-5-2-8-6q-4-3-6-8q-2-5-2-10l0 0q0-5 2-10q2-4 6-8q3-3 8-5q4-2 10-2l0 0q5 0 9 1q5 2 8 6q3 3 5 7q2 5 2 10l0 0q0 1 0 2q0 2 0 2l0 0q0 1 0 2l0 0l-36 0q1 3 4 6q3 3 9 3l0 0q3 0 6-1q2-1 4-2l0 0q2-1 3-3l0 0l7 10q-2 2-5 4l0 0q-3 1-7 2q-4 2-9 2zm-12-31l22 0q-1-3-4-6q-3-2-7-2l0 0q-4 0-7 2q-3 3-4 6l0 0zm65 31l0 0q-4 0-8-2q-4-2-7-6q-3-3-5-8q-2-4-2-10l0 0q0-6 2-10q2-5 5-8q3-4 7-6q4-1 8-1l0 0q4 0 7 1q3 1 5 3l0 0q2 1 4 4l0 0l0 0l0-28l14 0l0 70l-14 0l0-7l0 0q-2 2-4 4l0 0q-2 1-5 2q-3 2-7 2zm4-13l0 0q3 0 5-1q2-1 4-3q2-1 3-4q1-2 1-5l0 0q0-3-1-5q-1-3-3-4q-2-2-4-3q-2-1-5-1l0 0q-3 0-5 1q-2 1-4 3q-2 1-3 4q0 2 0 5l0 0q0 3 0 5q1 3 3 4q2 2 4 3q2 1 5 1zm45 13l0 0q-4 0-6-3q-2-2-2-5l0 0q0-4 2-6q2-2 6-2l0 0q3 0 5 2q3 2 3 6l0 0q0 3-3 5q-2 3-5 3zm49 0l0 0q-5 0-9-1q-4-2-7-3l0 0q-3-2-4-5l0 0l10-10q1 1 2 3l0 0q2 1 3 1q2 1 5 1l0 0q4 0 7-3q3-3 3-8l0 0l0-46l15 0l0 46q0 6-2 10q-2 5-5 8q-3 3-8 5q-5 2-10 2zm63 0l0 0q-6 0-11-2q-4-2-8-6q-3-3-5-8q-2-5-2-10l0 0q0-5 2-10q2-4 5-8q4-3 8-5q5-2 11-2l0 0q5 0 10 2q4 2 8 5q4 4 6 8q2 5 2 10l0 0q0 5-2 10q-2 5-6 8q-4 4-8 6q-5 2-10 2zm0-13l0 0q2 0 4-1q3-1 4-3q2-1 3-4q1-2 1-5l0 0q0-3-1-5q-1-3-3-4q-1-2-4-3q-2-1-4-1l0 0q-3 0-5 1q-3 1-4 3q-2 1-3 4q-1 2-1 5l0 0q0 3 1 5q1 3 3 4q1 2 4 3q2 1 5 1zm59 13l0 0q-6 0-11-2q-4-2-8-6q-3-3-5-8q-2-5-2-10l0 0q0-5 2-10q2-4 5-8q4-3 8-5q5-2 11-2l0 0q5 0 9 1q3 2 6 4l0 0q3 2 5 5l0 0l-8 8q-2-2-4-3l0 0q-1-1-3-2q-3-1-5-1l0 0q-3 0-5 1q-3 1-4 3q-2 1-3 4q-1 2-1 5l0 0q0 3 1 5q1 3 3 4q1 2 4 3q2 1 5 1l0 0q2 0 5-1q2-1 3-2l0 0q2-1 4-3l0 0l8 9q-2 2-5 5l0 0q-3 1-6 3q-4 2-9 2zm29-1l0-70l14 0l0 28l0 0q2-3 4-4l0 0q2-2 4-3q3-1 7-1l0 0q3 0 7 1q3 1 5 4q3 3 4 7q2 3 2 8l0 0l0 30l-14 0l0-28q0-4-2-7q-3-2-7-2l0 0q-4 0-7 3q-3 3-3 8l0 0l0 26l-14 0zm83 1l0 0q-6 0-11-2q-4-2-8-6q-3-3-5-8q-2-5-2-10l0 0q0-5 2-10q2-4 5-8q4-3 8-5q5-2 10-2l0 0q5 0 10 1q4 2 7 6q4 3 6 7q2 5 2 10l0 0q0 1-1 2q0 2 0 2l0 0q0 1 0 2l0 0l-35 0q1 3 4 6q3 3 9 3l0 0q3 0 5-1q3-1 4-2l0 0q2-1 4-3l0 0l7 10q-3 2-6 4l0 0q-3 1-6 2q-4 2-9 2zm-12-31l22 0q-2-3-4-6q-3-2-7-2l0 0q-5 0-8 2q-2 3-3 6l0 0zm46 30l0-49l13 0l0 7l1 0q1-3 3-4l0 0q2-2 5-3q2-1 6-1l0 0q4 0 7 1q3 1 6 4q2 3 4 7q1 3 1 8l0 0l0 30l-13 0l0-28q0-4-3-7q-2-2-6-2l0 0q-5 0-8 3q-3 3-3 8l0 0l0 26l-13 0zm103 1l0 0q-7 0-12-2q-5-1-9-3l0 0q-4-3-6-6l0 0l10-10q1 2 4 4l0 0q2 1 5 2q3 2 7 2l0 0q6 0 9-3q3-2 3-5l0 0q0-3-3-5q-3-2-7-3q-3-2-8-3q-4-2-8-4q-4-3-7-7q-2-3-2-9l0 0q0-5 1-8q2-4 5-7q4-3 8-4q5-2 11-2l0 0q6 0 10 2q5 1 8 3l0 0q3 2 6 5l0 0l-10 10q-2-2-4-3l0 0q-2-2-4-3q-2 0-5 0l0 0q-6 0-9 2q-2 2-2 5l0 0q0 3 3 4q2 2 6 3q4 2 9 3q4 2 8 4q4 3 6 7q3 3 3 10l0 0q0 4-2 8q-2 4-5 7q-3 3-8 4q-5 2-11 2zm59 0l0 0q-6 0-11-2q-4-2-8-6q-3-3-5-8q-2-5-2-10l0 0q0-5 2-10q2-4 5-8q4-3 8-5q5-2 11-2l0 0q5 0 9 1q3 2 6 4l0 0q3 2 5 5l0 0l-8 8q-2-2-4-3l0 0q-1-1-3-2q-3-1-5-1l0 0q-3 0-5 1q-3 1-4 3q-2 1-3 4q-1 2-1 5l0 0q0 3 1 5q1 3 3 4q1 2 4 3q2 1 5 1l0 0q2 0 5-1q2-1 3-2l0 0q2-1 4-3l0 0l8 9q-2 2-5 5l0 0q-3 1-6 3q-4 2-9 2zm29-1l0-70l14 0l0 28l0 0q2-3 4-4l0 0q2-2 4-3q3-1 7-1l0 0q3 0 7 1q3 1 5 4q3 3 4 7q2 3 2 8l0 0l0 30l-14 0l0-28q0-4-2-7q-3-2-7-2l0 0q-4 0-7 3q-3 3-3 8l0 0l0 26l-14 0zm60 0l0-49l13 0l0 7l1 0q1-3 3-4l0 0q2-2 5-3q2-1 6-1l0 0l1 0l0 14q0 0-1 0l0 0q-1 0-2 0q0 0-1 0l0 0q-5 0-9 3q-3 4-3 10l0 0l0 23l-13 0zm60 1l0 0q-6 0-11-2q-4-2-8-6q-3-3-5-8q-2-5-2-10l0 0q0-5 2-10q2-4 5-8q4-3 8-5q5-2 11-2l0 0q5 0 10 2q4 2 8 5q4 4 6 8q2 5 2 10l0 0q0 5-2 10q-2 5-6 8q-4 4-8 6q-5 2-10 2zm0-13l0 0q2 0 4-1q3-1 4-3q2-1 3-4q1-2 1-5l0 0q0-3-1-5q-1-3-3-4q-1-2-4-3q-2-1-4-1l0 0q-3 0-5 1q-3 1-4 3q-2 1-3 4q-1 2-1 5l0 0q0 3 1 5q1 3 3 4q1 2 4 3q2 1 5 1zm-11-44l0 0q-3 0-6-2q-2-2-2-5l0 0q0-3 2-6q3-2 6-2l0 0q3 0 5 2q2 3 2 6l0 0q0 3-2 5q-2 2-5 2zm22 0l0 0q-3 0-6-2q-2-2-2-5l0 0q0-3 2-6q3-2 6-2l0 0q3 0 5 2q2 3 2 6l0 0q0 3-2 5q-2 2-5 2zm44 57l0 0q-5 0-9-2q-4-2-7-6q-3-3-5-8q-1-4-1-10l0 0q0-6 1-10q2-5 5-8q3-4 7-6q4-1 9-1l0 0q3 0 6 1q3 1 5 3l0 0q3 1 4 4l0 0l1 0l0-28l13 0l0 70l-13 0l0-7l-1 0q-1 2-4 4l0 0q-2 1-5 2q-3 2-6 2zm4-13l0 0q2 0 4-1q3-1 4-3q2-1 3-4q1-2 1-5l0 0q0-3-1-5q-1-3-3-4q-1-2-4-3q-2-1-4-1l0 0q-3 0-5 1q-3 1-4 3q-2 1-3 4q-1 2-1 5l0 0q0 3 1 5q1 3 3 4q1 2 4 3q2 1 5 1zm62 13l0 0q-6 0-11-2q-4-2-8-6q-3-3-5-8q-2-5-2-10l0 0q0-5 2-10q2-4 5-8q4-3 8-5q5-2 10-2l0 0q5 0 10 1q4 2 7 6q4 3 6 7q2 5 2 10l0 0q0 1-1 2q0 2 0 2l0 0q0 1 0 2l0 0l-35 0q1 3 4 6q3 3 9 3l0 0q3 0 5-1q3-1 4-2l0 0q2-1 4-3l0 0l7 10q-3 2-6 4l0 0q-3 1-6 2q-4 2-9 2zm-12-31l22 0q-2-3-4-6q-3-2-7-2l0 0q-5 0-8 2q-2 3-3 6l0 0zm46 30l0-49l13 0l0 7l1 0q1-3 3-4l0 0q2-2 5-3q2-1 6-1l0 0l1 0l0 14q0 0-1 0l0 0q-1 0-2 0q0 0-1 0l0 0q-5 0-9 3q-3 4-3 10l0 0l0 23l-13 0z" }
+};
+
+/* ===================== Impfungen (Tabelle in Schritt 4) ===================== */
+const VACCINES = [
+  ["Tetanus", ""], ["Diphtherie", ""], ["Keuchhusten (Pertussis)", ""], ["Kinderlähmung (Polio)", ""],
+  ["Masern-Mumps-Röteln (MMR)", ""], ["Windpocken (Varizellen)", ""],
+  ["Hepatitis A", ""], ["Hepatitis B", ""], ["Typhus", "Spritze oder Schluckimpfung"],
+  ["Gelbfieber", "Datum bitte aus dem internationalen Impfpass"], ["Tollwut", ""],
+  ["Japanische Enzephalitis", ""], ["FSME (Zecken)", ""],
+  ["Meningokokken ACWY", ""], ["Meningokokken B", ""], ["Cholera", "Schluckimpfung"],
+  ["Dengue", ""], ["Chikungunya", ""], ["Grippe (Influenza)", ""], ["COVID-19", ""],
+  ["Pneumokokken", ""], ["Sonstige", "bitte im Jahresfeld benennen"]
+];
+
+/* ===================== Länderliste (Autovervollständigung) ===================== */
+const LAENDER = "Afghanistan,Ägypten,Albanien,Algerien,Andorra,Angola,Antigua und Barbuda,Äquatorialguinea,Argentinien,Armenien,Aserbaidschan,Äthiopien,Australien,Bahamas,Bahrain,Bangladesch,Barbados,Belgien,Belize,Benin,Bhutan,Bolivien,Bosnien und Herzegowina,Botsuana,Brasilien,Brunei,Bulgarien,Burkina Faso,Burundi,Chile,China,Costa Rica,Dänemark,Dominica,Dominikanische Republik,Dschibuti,Ecuador,Elfenbeinküste,El Salvador,Eritrea,Estland,Eswatini,Fidschi,Finnland,Frankreich,Französisch-Guayana,Gabun,Gambia,Georgien,Ghana,Grenada,Griechenland,Guatemala,Guinea,Guinea-Bissau,Guyana,Haiti,Honduras,Hongkong,Indien,Indonesien,Irak,Iran,Irland,Island,Israel,Italien,Jamaika,Japan,Jemen,Jordanien,Kambodscha,Kamerun,Kanada,Kap Verde,Kasachstan,Katar,Kenia,Kirgisistan,Kiribati,Kolumbien,Komoren,Kongo (Demokratische Republik),Kongo (Republik),Kosovo,Kroatien,Kuba,Kuwait,Laos,Lesotho,Lettland,Libanon,Liberia,Libyen,Liechtenstein,Litauen,Luxemburg,Madagaskar,Malawi,Malaysia,Malediven,Mali,Malta,Marokko,Marshallinseln,Mauretanien,Mauritius,Mexiko,Mikronesien,Moldau,Monaco,Mongolei,Montenegro,Mosambik,Myanmar,Namibia,Nauru,Nepal,Neuseeland,Nicaragua,Niederlande,Niger,Nigeria,Nordkorea,Nordmazedonien,Norwegen,Oman,Österreich,Osttimor,Pakistan,Palästinensische Gebiete,Palau,Panama,Papua-Neuguinea,Paraguay,Peru,Philippinen,Polen,Portugal,Ruanda,Rumänien,Russland,Salomonen,Sambia,Samoa,San Marino,São Tomé und Príncipe,Saudi-Arabien,Schweden,Schweiz,Senegal,Serbien,Seychellen,Sierra Leone,Simbabwe,Singapur,Slowakei,Slowenien,Somalia,Spanien,Sri Lanka,St. Kitts und Nevis,St. Lucia,St. Vincent und die Grenadinen,Südafrika,Sudan,Südkorea,Südsudan,Suriname,Syrien,Tadschikistan,Taiwan,Tansania,Thailand,Togo,Tonga,Trinidad und Tobago,Tschad,Tschechien,Tunesien,Türkei,Turkmenistan,Tuvalu,Uganda,Ukraine,Ungarn,Uruguay,USA,Usbekistan,Vanuatu,Vatikanstadt,Venezuela,Vereinigte Arabische Emirate,Vereinigtes Königreich,Vietnam,Weißrussland (Belarus),Zentralafrikanische Republik,Zypern".split(",");
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const form = $("#form"), steps = $$(".step"), errBox = $("#err");
+let cur = 0;
+
+$("#titlePath").setAttribute("d", OUTLINE.titel.d);
+$("#praxisZeile").innerHTML = "Zur Vorbereitung Ihrer reisemedizinischen Impfberatung · Rückfragen: " +
+  `<a href="tel:${CONFIG.praxisTelefon.replace(/[^\d+]/g, "").replace(/^0/, "+49")}">${CONFIG.praxisTelefon}</a>`;
+$("#dsLink").href = CONFIG.datenschutzUrl;
+$("#laender").innerHTML = LAENDER.map(l => `<option value="${l}">`).join("");
+$("#progress").innerHTML = steps.map(() => "<span></span>").join("");
+
+/* ----- Impftabelle aufbauen ----- */
+$("#vaccRows").innerHTML = VACCINES.map(([n, h]) => `
+  <tr class="q" data-q="${n}">
+    <td>${n}${h ? `<small>${h}</small>` : ""}</td>
+    <td><select aria-label="${n}: geimpft?">
+      <option value="">–</option><option>ja, vollständig</option><option>ja, unvollständig</option>
+      <option>nein</option><option>weiß nicht</option></select></td>
+    <td><input type="text" inputmode="numeric" data-prefix="zuletzt " aria-label="${n}: Jahr der letzten Dosis"
+         placeholder="${n === "Sonstige" ? "Welche, Jahr" : "z. B. 2018"}"></td>
+  </tr>`).join("");
+
+/* ----- Reiseziele (dynamisch) ----- */
+function renumberDest(){
+  $$("#destinations .dest").forEach((d, i, all) => {
+    d.dataset.q = "Reiseziel " + (i + 1);
+    d.querySelector("h4").textContent = "Reiseziel " + (i + 1);
+    d.querySelector(".rm").hidden = all.length === 1;
+  });
+}
+function addDest(){
+  const node = $("#destTpl").content.firstElementChild.cloneNode(true);
+  node.querySelector(".rm").onclick = () => { node.remove(); renumberDest(); };
+  $("#destinations").appendChild(node); renumberDest();
+}
+$("#addDest").onclick = addDest; addDest();
+
+/* ----- Bedingte Fragen: data-if="name=wert1|wert2", "*" = beliebig, "*!X" = beliebig außer X ----- */
+function checkedVals(name){ return $$(`[name="${name}"]`).filter(e => e.checked).map(e => e.value); }
+function updateConditions(){
+  $$("[data-if]").forEach(el => {
+    const [name, cond] = el.dataset.if.split("=");
+    const vals = checkedVals(name);
+    let show;
+    if (cond === "*") show = vals.length > 0;
+    else if (cond.startsWith("*!")) show = vals.some(v => v !== cond.slice(2));
+    else show = cond.split("|").some(c => vals.includes(c));
+    el.hidden = !show;
+    $$("input,select,textarea", el).forEach(i => i.disabled = !show);
+  });
+}
+/* "Keine"-Optionen schließen andere aus */
+form.addEventListener("change", e => {
+  const t = e.target;
+  if (t.type === "checkbox" && t.name) {
+    const group = $$(`[name="${t.name}"]`);
+    const none = group.find(g => /^Keine/.test(g.value));
+    if (none && t.checked) {
+      if (t === none) group.forEach(g => { if (g !== none) g.checked = false; });
+      else none.checked = false;
+    }
+  }
+  updateConditions(); updateDates();
+});
+
+/* ----- Datumslogik ----- */
+const today = new Date(); today.setHours(0,0,0,0);
+const parse = v => v ? new Date(v + "T00:00:00") : null;
+const fmt = v => { const [y,m,d] = v.split("-"); return `${d}.${m}.${y}`; };
+function ageYears(){
+  const g = parse($("#geb").value); if (!g) return null;
+  let a = today.getFullYear() - g.getFullYear();
+  if (today < new Date(today.getFullYear(), g.getMonth(), g.getDate())) a--;
+  return a;
+}
+function daysToDeparture(){ const a = parse($("#abreise").value); return a ? Math.round((a - today) / 864e5) : null; }
+function tripDays(){ const a = parse($("#abreise").value), r = parse($("#rueckkehr").value); return a && r ? Math.round((r - a) / 864e5) + 1 : null; }
+function updateDates(){
+  const ab = $("#abreise"), rk = $("#rueckkehr");
+  ab.setCustomValidity(ab.value && parse(ab.value) < today ? "Das Abreisedatum liegt in der Vergangenheit." : "");
+  rk.setCustomValidity(ab.value && rk.value && parse(rk.value) < parse(ab.value) ? "Die Rückkehr muss nach der Abreise liegen." : "");
+  const d = tripDays(), dt = daysToDeparture();
+  $("#dauer").textContent = d > 0 ? `Reisedauer: ${d} Tage` + (dt >= 0 ? ` · Abreise in ${dt} Tagen` : "") : "";
+  $("#kurzfristig").hidden = !(dt !== null && dt >= 0 && dt < 14);
+}
+form.addEventListener("input", updateDates);
+
+/* ----- Validierung je Schritt ----- */
+function validateStep(i){
+  errBox.textContent = "";
+  const step = steps[i];
+  for (const grp of $$("[data-min-one]", step)) {
+    if (grp.closest("[hidden]")) continue;
+    if (!$$("input", grp).some(x => x.checked)) {
+      const q = grp.closest(".q");
+      errBox.textContent = "Bitte beantworten Sie: " + (q.querySelector(".ql")?.textContent || q.dataset.q);
+      grp.querySelector("input").focus(); return false;
+    }
+  }
+  for (const el of $$("input,select,textarea", step)) {
+    if (el.disabled || el.closest("[hidden]")) continue;
+    if (el.dataset.prefix === "zuletzt " && el.closest(".q").dataset.q !== "Sonstige") {
+      el.setCustomValidity(el.value && !/^\s*(19|20)\d{2}\s*$/.test(el.value) ? "Bitte eine vierstellige Jahreszahl angeben (z. B. 2018)." : "");
+    }
+    if (!el.checkValidity()) { el.reportValidity(); errBox.textContent = "Bitte prüfen Sie die markierten Angaben."; return false; }
+  }
+  return true;
+}
+
+/* ----- Navigation ----- */
+function show(i){
+  steps.forEach((s, k) => s.hidden = k !== i);
+  cur = i;
+  $$("#progress span").forEach((p, k) => p.classList.toggle("done", k <= i));
+  $("#stepinfo").textContent = `Schritt ${i + 1} von ${steps.length}: ${steps[i].dataset.title}`;
+  const last = i === steps.length - 1;
+  $("#back").disabled = i === 0;
+  $("#next").hidden = last;
+  $("#print").hidden = !last;
+  $("#send").hidden = !last || !CONFIG.submitUrl;
+  $("#mailPdf").hidden = !last || !CONFIG.praxisEmail;
+  if (last) buildSummary();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#next").onclick = () => { if (validateStep(cur)) show(cur + 1); };
+$("#back").onclick = () => { errBox.textContent = ""; if (cur > 0) show(cur - 1); };
+$("#print").onclick = () => window.print();
+
+/* ----- Antworten einsammeln ----- */
+function collect(){
+  const out = [];
+  steps.slice(0, -1).forEach(step => {
+    const sec = { abschnitt: step.dataset.title, antworten: [] };
+    $$(".q", step).forEach(q => {
+      const hiddenParent = q.closest("[hidden]");
+      if (hiddenParent && hiddenParent !== step) return;
+      const parts = [];
+      $$("input,select,textarea", q).forEach(el => {
+        if (el.closest(".q") !== q || el.disabled) return;
+        if (el.type === "checkbox" || el.type === "radio") {
+          if (el.checked) parts.push(el.value);
+        } else if (el.value.trim()) {
+          const v = el.type === "date" ? fmt(el.value) : el.value.trim();
+          parts.push((el.dataset.prefix || "") + v);
+        }
+      });
+      if (parts.length) sec.antworten.push({ frage: q.dataset.q, antwort: parts.join(", ") });
+    });
+    out.push(sec);
+  });
+  return out;
+}
+
+/* ----- Automatische Hinweise für das ärztliche Gespräch ----- */
+function hints(){
+  const h = [], has = (n, v) => checkedVals(n).includes(v), any = n => checkedVals(n).length > 0;
+  const vacc = name => { const r = $(`#vaccRows tr[data-q="${name}"]`); return { s: r.querySelector("select").value, y: parseInt(r.querySelector("input").value, 10) }; };
+  const age = ageYears(), dt = daysToDeparture(), d = tripDays(), regs = checkedVals("region");
+  const tropenReg = ["Afrika südlich der Sahara","Südamerika","Südasien","Südostasien","Mittelamerika/Karibik"].filter(r => regs.includes(r));
+
+  if (dt !== null && dt < 14) h.push(`Kurzfristige Abreise (in ${dt} Tagen): Grundimmunisierungen ggf. nicht abschließbar – Schnellschemata/Prioritäten prüfen.`);
+  if (d > 28) h.push(`Langzeitaufenthalt (${d} Tage): erweiterte Indikationen (z. B. Tollwut, Japanische Enzephalitis, Hepatitis B) prüfen.`);
+  if (regs.includes("Afrika südlich der Sahara") || regs.includes("Südamerika")) h.push("Reise in mögliche Gelbfieber-Endemiegebiete: Indikation und Einreisebestimmungen (inkl. Transit) prüfen.");
+  if (tropenReg.length) h.push(`Tropische/subtropische Region(en): ${tropenReg.join(", ")} – Malariarisiko, Dengue/Chikungunya und Typhus/Hepatitis A prüfen.`);
+  if (has("reiseart", "Pilgerreise (Hadsch/Umra)")) h.push("Pilgerreise: Meningokokken-ACWY-Impfnachweis für Saudi-Arabien erforderlich; aktuelle Vorgaben prüfen.");
+  if (has("reiseart", "Besuch von Familie/Freunden")) h.push("VFR-Reisende: erfahrungsgemäß erhöhtes Infektionsrisiko (Malaria, Typhus, Hepatitis A).");
+  if (has("akt", "Tierkontakt") || has("gebiet", "überwiegend ländlich/abgelegen") || has("versorgung", "nein")) h.push("Tierkontakt / abgelegene Gebiete / eingeschränkte Versorgung: Tollwut-Präexposition erwägen.");
+  if (has("akt", "Süßwasserkontakt")) h.push("Süßwasserkontakt: Aufklärung zu Schistosomiasis (Bilharziose).");
+  if (has("akt", "Höhenaufenthalt über 2500 m")) h.push("Höhenaufenthalt > 2.500 m: Beratung Höhenkrankheit.");
+  if (has("akt", "Kontakt zu Kranken/Blut") || has("akt", "Geplante medizinische Behandlung im Ausland") || has("reiseart", "Medizinische/pflegerische Tätigkeit")) h.push("Blut-/Körperflüssigkeitskontakt möglich: Hepatitis-B-Schutz prüfen.");
+
+  const live = [];
+  if (has("immunsupp", "ja") || has("immunsupp", "unsicher")) live.push("immunsuppressive Therapie");
+  if (has("erkr", "HIV-Infektion")) live.push("HIV-Infektion");
+  if (has("tx", "ja")) live.push("Transplantation");
+  if (has("schwanger", "schwanger")) live.push("Schwangerschaft");
+  if (has("schwanger", "stillend")) live.push("Stillzeit");
+  if (has("schwanger", "Schwangerschaft in den nächsten 3 Monaten geplant")) live.push("Schwangerschaftswunsch");
+  if (live.length) h.push(`Lebendimpfstoffe (u. a. Gelbfieber, MMR, Varizellen, Typhus oral, Dengue, Chikungunya-Lebendimpfstoff) ggf. kontraindiziert: ${live.join(", ")}.`);
+  if (has("thymus", "ja") || has("thymus", "weiß nicht")) h.push("Thymus-Erkrankung/-Entfernung angegeben (bzw. unklar): Kontraindikation Gelbfieberimpfung prüfen.");
+  if (has("blut", "ja")) h.push("Blutprodukte/Immunglobuline in den letzten 12 Monaten: Abstand zu Lebendimpfstoffen (MMR, Varizellen) beachten.");
+  if ($("#kuerzlich").value.trim()) h.push("Impfung in den letzten 4 Wochen: Mindestabstand zwischen Lebendimpfstoffen beachten.");
+  const gf = vacc("Gelbfieber");
+  if (age !== null && age >= 60 && !gf.s.startsWith("ja")) h.push(`Alter ${age} J. ohne bekannte Gelbfieberimpfung: Erstimpfung ab 60 J. mit erhöhtem Risiko schwerer Nebenwirkungen – strenge Indikationsstellung.`);
+  if (has("milz", "ja")) h.push("Asplenie: Pneumokokken, Meningokokken ACWY/B, Hib und Influenza prüfen; erhöhtes Malariarisiko.");
+  if (has("antikoag", "ja") || has("erkr", "Blutgerinnungsstörung")) h.push("Antikoagulation/Gerinnungsstörung: Vorgehen bei i.m.-Injektion beachten (feine Kanüle, ausreichende Kompression bzw. s.c.-Alternative).");
+
+  if (has("allergie", "Hühnereiweiß/Ei")) h.push("Hühnereiweißallergie: Impfstoffe aus Hühnerei/Hühnerzellkultur prüfen (u. a. Gelbfieber, einige Influenza-, FSME- und Tollwutimpfstoffe).");
+  if (has("allergie", "Gelatine")) h.push("Gelatineallergie: gelatinehaltige Impfstoffe prüfen.");
+  if (has("allergie", "Antibiotika (Neomycin, Gentamicin, Streptomycin, Polymyxin B)")) h.push("Antibiotika-Allergie (Aminoglykoside/Polymyxin): Spuren in mehreren Impfstoffen – Fachinformationen prüfen.");
+  if (has("allergie", "Hefe")) h.push("Hefeallergie: hefebasierte Impfstoffe (u. a. Hepatitis B, HPV) prüfen.");
+  if (has("allergie", "Formaldehyd") || has("allergie", "Latex") || has("allergie", "Polyethylenglykol (PEG)/Polysorbat")) h.push("Allergie gegen Formaldehyd/Latex/PEG/Polysorbat angegeben: Präparate und Spritzenmaterial prüfen.");
+  if (has("unvertr", "Laktose-/Galaktoseintoleranz")) h.push("Laktose-/Galaktoseintoleranz: orale Typhus-Lebendimpfung enthält Laktose.");
+  if (has("unvertr", "Hereditäre Fruktoseintoleranz")) h.push("Hereditäre Fruktoseintoleranz: sorbitol-/saccharosehaltige Impfstoffe (u. a. orale Impfstoffe) prüfen.");
+  if (has("impfreakt", "Allergische Reaktion/Anaphylaxie")) h.push("Frühere allergische Impfreaktion: auslösendes Präparat klären, ggf. allergologische Abklärung/verlängerte Nachbeobachtung.");
+  if (has("impfreakt", "Ohnmacht/Kreislaufreaktion")) h.push("Synkopenneigung: Impfung im Liegen erwägen.");
+  if (has("impfreakt", "Guillain-Barré-Syndrom/neurologische Reaktion")) h.push("GBS/neurologische Reaktion nach Impfung angegeben: Nutzen-Risiko individuell abwägen.");
+
+  const t = vacc("Tetanus");
+  if (!t.s.startsWith("ja") || !t.y || today.getFullYear() - t.y >= 10) h.push("Tetanus/Diphtherie(/Pertussis/Polio): letzte Dosis ≥ 10 Jahre bzw. unbekannt – Auffrischung prüfen.");
+  if (!has("impfpass", "ja, Angaben daraus übernommen")) h.push("Impfangaben nicht aus dem Impfpass übernommen – Impfpass zum Termin mitbringen lassen.");
+  if (any("beratung")) h.push("Zusätzlicher Beratungswunsch: " + checkedVals("beratung").join(", ") + ".");
+  return h;
+}
+
+/* ----- Zusammenfassung rendern ----- */
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+function buildSummary(){
+  const data = collect(), age = ageYears();
+  $("#printMeta").textContent = `${CONFIG.praxisName} · Fragebogen Reiseimpfung · erstellt am ${new Date().toLocaleDateString("de-DE")}`;
+  let html = data.map(sec => `
+    <div class="sum-sec"><h3>${esc(sec.abschnitt)}</h3><dl>
+      ${sec.antworten.map(a => `<dt>${esc(a.frage)}</dt><dd>${esc(a.antwort)}</dd>`).join("") || "<dt>–</dt><dd>keine Angaben</dd>"}
+      ${sec.abschnitt === "Persönliche Angaben" && age !== null ? `<dt>Alter</dt><dd>${age} Jahre</dd>` : ""}
+      ${sec.abschnitt === "Reiseziel & Reisedaten" && tripDays() ? `<dt>Reisedauer</dt><dd>${tripDays()} Tage</dd>` : ""}
+    </dl></div>`).join("");
+  if (CONFIG.zeigeHinweise) {
+    const h = hints();
+    if (h.length) html += `<div class="sum-sec"><h3>Hinweise für das ärztliche Beratungsgespräch</h3>
+      <p class="hint">Automatisch aus den Angaben erzeugt – ersetzt keine ärztliche Prüfung. Die Impfempfehlung erfolgt im persönlichen Gespräch.</p>
+      <ul class="flags">${h.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  }
+  html += `<div class="sum-sec print-only" style="margin-top:32px"><p>Datum, Unterschrift: _______________________________________</p></div>`;
+  $("#summary").innerHTML = html;
+  const st = $("#sendStatus");
+  st.hidden = !!CONFIG.submitUrl;
+  if (!CONFIG.submitUrl) st.innerHTML = `<strong>So geht es weiter:</strong> Klicken Sie auf <strong>„PDF per E-Mail an die Praxis“</strong>. Ihr Fragebogen wird als PDF erstellt und Ihr E-Mail-Programm öffnet sich – hängen Sie das PDF an und senden Sie die E-Mail an <a href="mailto:${esc(CONFIG.praxisEmail)}">${esc(CONFIG.praxisEmail)}</a>.
+    Alternativ können Sie den Bogen <strong>ausdrucken</strong> und zum Termin mitbringen. Bitte denken Sie an Ihren Impfpass. Termin: ${esc(CONFIG.praxisTelefon)}.<br>
+    <small>Hinweis: E-Mails werden in der Regel unverschlüsselt übertragen. Wenn Sie das nicht möchten, nutzen Sie bitte den Ausdruck. Diese Seite selbst speichert keine Daten.</small>`;
+}
+
+/* =====================================================================
+   PDF-Erzeugung direkt im Browser (keine externe Bibliothek, keine Übertragung)
+   ===================================================================== */
+const HELV = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,
+  278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,
+  667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,
+  500,722,500,500,500,334,260,334,584];
+const CP1252 = { "€":0x80, "„":0x84, "…":0x85, "‘":0x91, "’":0x92, "“":0x93, "”":0x94, "•":0x95, "–":0x96, "—":0x97 };
+const REPL = { "≥":">=", "≤":"<=", "→":"->", "←":"<-", " ":" " };
+/* Text in WinAnsi-Bytes umwandeln (jedes Zeichen = 1 Byte) */
+function enc(s){
+  let o = "";
+  for (const ch of String(s)) {
+    if (REPL[ch]) o += REPL[ch];
+    else if (CP1252[ch]) o += String.fromCharCode(CP1252[ch]);
+    else { const c = ch.charCodeAt(0); o += (c < 256 && !(c >= 0x80 && c < 0xa0)) ? ch : "?"; }
+  }
+  return o;
+}
+function textWidth(s, size, bold){
+  let w = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    w += c >= 32 && c <= 126 ? HELV[c - 32] : c === 0x85 ? 1000 : (c >= 0xc0 && c <= 0xde) ? 722 : 556;
+  }
+  return w * size / 1000 * (bold ? 1.06 : 1);
+}
+function wrap(text, size, maxW, bold){
+  const lines = [];
+  enc(text).split(/\r?\n/).forEach(par => {
+    let line = "";
+    par.split(" ").forEach(word => {
+      while (textWidth(word, size, bold) > maxW) {           // überlange Wörter hart umbrechen
+        let k = word.length; while (k > 1 && textWidth(word.slice(0, k), size, bold) > maxW) k--;
+        if (line) { lines.push(line); line = ""; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = line ? line + " " + word : word;
+      if (textWidth(t, size, bold) > maxW && line) { lines.push(line); line = word; } else line = t;
+    });
+    lines.push(line);
+  });
+  return lines;
+}
+function makePdf(data, hinweise){
+  const W = 595.28, H = 841.89, M = 50, BLUE = "0.125 0.365 0.569", TEAL = "0.125 0.706 0.776", TXT = "0.039 0.11 0.169", GREY = "0.3 0.384 0.451";
+  const pages = []; let ops, y;
+  const pesc = s => s.replace(/([\\()])/g, "\\$1");
+  const newPage = () => { ops = []; pages.push(ops); y = H - M; };
+  const txt = (x, yy, s, size, bold, col) => ops.push(`BT /${bold ? "F2" : "F1"} ${size} Tf ${col || TXT} rg ${x.toFixed(2)} ${yy.toFixed(2)} Td (${pesc(s)}) Tj ET`);
+  const rule = (yy, col, w) => ops.push(`${col} RG ${w || 0.8} w ${M} ${yy.toFixed(2)} m ${(W - M).toFixed(2)} ${yy.toFixed(2)} l S`);
+  const need = h => { if (y - h < M + 10) newPage(); };
+
+  /* Vektorform zeichnen: Pfad in y-unten-Koordinaten, links oben bei (x, top), Skalierung s */
+  const fillShape = (x, top, s, col, body) => ops.push(`q ${col} rg 1 0 0 1 ${x.toFixed(2)} ${top.toFixed(2)} cm ${s} 0 0 ${-s} 0 0 cm\n${body}\nf Q`);
+  /* relativen SVG-Pfad (m l q c z) in PDF-Operatoren umrechnen */
+  const svgToPdf = d => {
+    let cx = 0, cy = 0, sx = 0, sy = 0, o = [];
+    for (const [, cmd, args] of d.matchAll(/([mlqcz])([^mlqcz]*)/g)) {
+      const n = (args.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+      if (cmd === "m") { cx += n[0]; cy += n[1]; sx = cx; sy = cy; o.push(`${cx} ${cy} m`); }
+      else if (cmd === "l") { cx += n[0]; cy += n[1]; o.push(`${cx} ${cy} l`); }
+      else if (cmd === "q") {
+        const qx = cx + n[0], qy = cy + n[1], ex = cx + n[2], ey = cy + n[3], r = v => +v.toFixed(2);
+        o.push(`${r(cx + 2/3*(qx-cx))} ${r(cy + 2/3*(qy-cy))} ${r(ex + 2/3*(qx-ex))} ${r(ey + 2/3*(qy-ey))} ${ex} ${ey} c`); cx = ex; cy = ey;
+      }
+      else if (cmd === "c") { o.push(`${cx+n[0]} ${cy+n[1]} ${cx+n[2]} ${cy+n[3]} ${cx+n[4]} ${cy+n[5]} c`); cx += n[4]; cy += n[5]; }
+      else { o.push("h"); cx = sx; cy = sy; }
+    }
+    return o.join(" ");
+  };
+  /* Logo-Bildmarke: sechs Viertelkreise (Raster 450 × 450) */
+  const quarter = (cx, cy, upRight) => {
+    const r = 112.5, k = r * 0.5523;
+    return upRight ? `${cx} ${cy} m ${cx} ${cy-r} l ${cx+k} ${cy-r} ${cx+r} ${cy-k} ${cx+r} ${cy} c h`
+                   : `${cx} ${cy} m ${cx-r} ${cy} l ${cx-r} ${cy+k} ${cx-k} ${cy+r} ${cx} ${cy+r} c h`;
+  };
+  const MARK_D = [quarter(225,112.5,1), quarter(225,112.5,0), quarter(225,337.5,1), quarter(225,337.5,0)].join(" ");
+  const MARK_L = [quarter(337.5,225,1), quarter(112.5,225,0)].join(" ");
+  const LIGHT = "0.592 0.647 0.776";
+
+  newPage();
+  const top = H - 44, ms = 46 / 450;                        // Bildmarke 46 pt groß
+  fillShape(M, top, ms, BLUE, MARK_D); fillShape(M, top, ms, LIGHT, MARK_L);
+  const tx = M + 60;
+  fillShape(tx, top + 1, 0.17, BLUE, svgToPdf(OUTLINE.praxis.d));   // „Praxis Dr. med. Jochen Schröder“ in TT Norms Pro
+  txt(tx, top - 29, enc("Fragebogen zur reisemedizinischen Impfberatung"), 11.5, false);
+  txt(tx, top - 43, enc("Erstellt am " + new Date().toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })), 8.5, false, GREY);
+  y = top - 56;
+  rule(y, TEAL, 2); y -= 8;
+
+  const LW = 155, AX = M + LW + 10, AW = W - M - AX;
+  data.forEach(sec => {
+    need(50); y -= 16;
+    txt(M, y, enc(sec.abschnitt.toUpperCase()), 11, true, BLUE); y -= 5; rule(y, TEAL); y -= 14;
+    if (!sec.antworten.length) { txt(M, y, "keine Angaben", 9.5, false, GREY); y -= 13; }
+    sec.antworten.forEach(a => {
+      const l = wrap(a.frage, 9, LW, false), r = wrap(a.antwort, 9.5, AW, false), h = Math.max(l.length, r.length) * 12.5 + 3;
+      need(h);
+      l.forEach((s, i) => txt(M, y - i * 12.5, s, 9, false, GREY));
+      r.forEach((s, i) => txt(AX, y - i * 12.5, s, 9.5, false));
+      y -= h;
+    });
+  });
+  if (hinweise && hinweise.length) {
+    need(60); y -= 16;
+    txt(M, y, enc("HINWEISE FÜR DAS ÄRZTLICHE BERATUNGSGESPRÄCH"), 11, true, BLUE); y -= 5; rule(y, TEAL); y -= 13;
+    txt(M, y, enc("Automatisch aus den Angaben erzeugt – ersetzt keine ärztliche Prüfung."), 8.5, false, GREY); y -= 14;
+    hinweise.forEach(hn => {
+      const l = wrap(hn, 9.5, W - 2 * M - 12, false); need(l.length * 12.5 + 3);
+      txt(M, y, enc("•"), 9.5, false, BLUE);
+      l.forEach((s, i) => txt(M + 12, y - i * 12.5, s, 9.5, false));
+      y -= l.length * 12.5 + 3;
+    });
+  }
+  pages.forEach((p, i) => {
+    ops = p;
+    txt(M, 28, enc(CONFIG.praxisName + " · Fragebogen Reiseimpfung"), 8, false, GREY);
+    const s = enc(`Seite ${i + 1} von ${pages.length}`);
+    txt(W - M - textWidth(s, 8), 28, s, 8, false, GREY);
+  });
+
+  /* PDF-Datei zusammensetzen */
+  const objs = [];
+  objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  const kids = [];
+  pages.forEach((p, i) => {
+    const pn = 5 + i * 2, cn = pn + 1, stream = p.join("\n");
+    kids.push(pn + " 0 R");
+    objs[pn] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cn} 0 R >>`;
+    objs[cn] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+  });
+  objs[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${pages.length} >>`;
+  const info = objs.length;
+  objs[info] = `<< /Title (${pesc(enc("Fragebogen Reiseimpfung"))}) /Producer (${pesc(enc(CONFIG.praxisName))}) >>`;
+  let out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";
+  const offs = [];
+  for (let i = 1; i < objs.length; i++) { offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") +
+         `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, c => c.charCodeAt(0))], { type: "application/pdf" });
+}
+
+/* ----- PDF erstellen und per E-Mail an die Praxis ----- */
+$("#mailPdf").onclick = async () => {
+  const st = $("#sendStatus"), pname = $("#name").value.trim();
+  const data = collect(), age = ageYears(), days = tripDays();
+  if (age !== null) data[0].antworten.splice(2, 0, { frage: "Alter", antwort: age + " Jahre" });
+  if (days > 0) data[1].antworten.splice(2, 0, { frage: "Reisedauer", antwort: days + " Tage" });
+  const blob = makePdf(data, hints());   /* Hinweise immer ins PDF – es geht nur an die Praxis */
+  const fname = "Reiseimpfung_" + (pname.replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g, "_") || "Patient") + "_" + new Date().toISOString().slice(0, 10) + ".pdf";
+  const file = new File([blob], fname, { type: "application/pdf" });
+  const subject = "Fragebogen Reiseimpfung – " + pname;
+  const body = "Sehr geehrtes Praxisteam,\n\nanbei mein ausgefüllter Fragebogen zur Reiseimpfberatung als PDF.\n" +
+               "Bitte melden Sie sich zur Terminvereinbarung unter: " + $("#tel").value.trim() + "\n\nMit freundlichen Grüßen\n" + pname;
+  const mailto = `mailto:${CONFIG.praxisEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  st.hidden = false; st.className = "box no-print";
+
+  /* Smartphone/Tablet: Teilen-Menü mit angehängtem PDF */
+  if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+    st.innerHTML = `Wählen Sie im folgenden Menü Ihre <strong>E-Mail-App</strong> und tragen Sie als Empfänger <strong>${esc(CONFIG.praxisEmail)}</strong> ein.`;
+    try { await navigator.share({ files: [file], title: subject, text: body.replace("anbei", "an " + CONFIG.praxisEmail + " – anbei") }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  /* Computer: PDF herunterladen + E-Mail-Programm öffnen */
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+  st.innerHTML = `<strong>Fast geschafft – noch zwei Schritte:</strong><br>
+    1. Das PDF <strong>${esc(fname)}</strong> wurde gespeichert (meist im Ordner „Downloads“).<br>
+    2. Ihr E-Mail-Programm öffnet sich mit einer vorbereiteten Nachricht an ${esc(CONFIG.praxisEmail)}. Bitte <strong>hängen Sie das PDF an</strong> und senden Sie die E-Mail ab.<br>
+    <small>Öffnet sich kein E-Mail-Programm (z. B. bei Webmail wie GMX oder Gmail)? Dann schreiben Sie bitte selbst eine E-Mail an
+    <a href="${mailto}">${esc(CONFIG.praxisEmail)}</a> und hängen das PDF an.</small>`;
+  setTimeout(() => { location.href = mailto; }, 700);
+};
+
+/* ----- Optional: Versand an gesichertes Backend ----- */
+$("#send").onclick = async () => {
+  const btn = $("#send"), st = $("#sendStatus");
+  btn.disabled = true; st.hidden = false; st.className = "box no-print"; st.textContent = "Wird gesendet …";
+  try {
+    const res = await fetch(CONFIG.submitUrl, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ erstellt: new Date().toISOString(), antworten: collect(), hinweise: hints() }) });
+    if (!res.ok) throw new Error(res.status);
+    st.innerHTML = "<strong>Vielen Dank!</strong> Ihr Fragebogen ist bei uns eingegangen. Wir melden uns zur Terminvereinbarung. Bitte bringen Sie Ihren Impfpass mit.";
+  } catch (e) {
+    btn.disabled = false; st.className = "box warn no-print";
+    st.textContent = "Senden fehlgeschlagen. Bitte drucken Sie die Zusammenfassung aus oder rufen Sie uns an: " + CONFIG.praxisTelefon;
+  }
+};
+
+updateConditions(); show(0);
+</script>
+</body>
+</html>
